@@ -14,6 +14,8 @@
       --basic-dark: #075985;
       --adv: #7c3aed;
       --adv-dark: #5b21b6;
+      --sprint: #ea580c;
+      --sprint-dark: #c2410c;
       --success: #16a34a;
       --success-bg: #dcfce7;
       --danger: #dc2626;
@@ -69,6 +71,7 @@
       font-size: 0.88rem;
     }
     .pill.streak-pill { background: #ffedd5; color: #9a3412; }
+    .pill.sprint-pill { background: #fff7ed; color: #c2410c; border: 1px solid #fdba74; }
     .pill.profile-pill {
       background: #f3e8ff;
       color: #6b21a8;
@@ -87,7 +90,7 @@
     }
 
     main {
-      max-width: 920px;
+      max-width: 940px;
       margin: 28px auto;
       padding: 0 20px 64px;
     }
@@ -102,9 +105,9 @@
     .section-head {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 14px;
     }
     .section-head h2 { margin: 0; font-size: 1.35rem; }
@@ -147,6 +150,22 @@
       flex-wrap: wrap;
     }
 
+    .sprint-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #fff7ed;
+      border: 2px solid #fdba74;
+      border-radius: 16px;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      font-weight: 800;
+    }
+    .sprint-timer { font-size: 1.3rem; color: var(--sprint); }
+    .sprint-timer.urgent { color: var(--danger); }
+
     .btn {
       border: none;
       border-radius: 12px;
@@ -164,6 +183,8 @@
     .btn-basic:hover { background: var(--basic-dark); }
     .btn-adv { background: var(--adv); color: #ffffff; }
     .btn-adv:hover { background: var(--adv-dark); }
+    .btn-sprint { background: var(--sprint); color: #ffffff; }
+    .btn-sprint:hover { background: var(--sprint-dark); }
 
     .progress-track {
       width: 100%;
@@ -175,6 +196,7 @@
     }
     .progress-fill { height: 100%; background: var(--basic); transition: width 0.25s ease; }
     .progress-fill.adv-fill { background: var(--adv); }
+    .progress-fill.sprint-fill { background: var(--sprint); }
 
     .prompt-box {
       text-align: center;
@@ -190,7 +212,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
-      min-height: 68px;
+      min-height: 54px;
       align-items: center;
     }
     .count-item {
@@ -208,8 +230,23 @@
       border-color: #16a34a;
       transform: scale(1.05);
     }
+    .fraction-bar {
+      display: flex;
+      gap: 5px;
+      width: 100%;
+      max-width: 320px;
+      margin: 4px auto;
+    }
+    .frac-cell {
+      flex: 1;
+      height: 34px;
+      border: 2px solid var(--adv);
+      border-radius: 6px;
+      background: #ffffff;
+    }
+    .frac-cell.filled { background: var(--adv); }
     .equation-display {
-      font-size: 2rem;
+      font-size: 1.9rem;
       font-weight: 900;
       color: #1e1b4b;
       margin-top: 8px;
@@ -227,7 +264,7 @@
 
     .choices-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 14px;
     }
     .choice-btn {
@@ -235,7 +272,7 @@
       border-radius: 16px;
       border: 2px solid #cbd5e1;
       background: #ffffff;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 800;
       color: #0f172a;
       cursor: pointer;
@@ -243,6 +280,7 @@
     }
     .choice-btn:hover:not(:disabled) { border-color: var(--basic); background: #f0f9ff; }
     .choice-btn.adv-choice:hover:not(:disabled) { border-color: var(--adv); background: #f5f3ff; }
+    .choice-btn.sprint-choice:hover:not(:disabled) { border-color: var(--sprint); background: #fff7ed; }
     .choice-btn.correct { background: var(--success-bg); border-color: var(--success); color: #14532d; }
     .choice-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
 
@@ -297,12 +335,13 @@
       <span class="brand-icon">🧮</span>
       <div>
         <h1>Math Quest</h1>
-        <p>12-Question Skill Workouts</p>
+        <p>12-Question Workouts & 60s Lightning Sprint</p>
       </div>
     </div>
     <div class="stats-bar">
       <button class="pill profile-pill" id="profilePill" onclick="openProfileModal()">🦖 Explorer 1 ▾</button>
       <select id="voiceSelect" class="voice-select" onchange="onVoiceChange()"></select>
+      <div class="pill sprint-pill" id="bestSprintPill">⚡ Best: 0</div>
       <div class="pill streak-pill" id="streakPill">🔥 0-Day Streak</div>
       <div class="pill" id="starsPill">⭐ 0 Stars</div>
     </div>
@@ -312,7 +351,7 @@
     <section id="homeView">
       <div style="text-align:center; margin-bottom:22px;">
         <h2 id="greetingTitle" style="margin:0 0 6px; font-size:1.75rem;">Pick a Math Skill</h2>
-        <p style="margin:0; color:var(--muted);">Each workout has 12 questions, hints, and step-by-step explanations.</p>
+        <p style="margin:0; color:var(--muted);">12-question skill workouts with hints & voice, or run a 60-second Lightning Sprint.</p>
       </div>
 
       <div class="section-block">
@@ -346,8 +385,13 @@
 
       <div class="section-block">
         <div class="section-head">
-          <h2>🚀 Advanced Skills (Grade 2+ Problem Solving)</h2>
-          <span class="section-stars" id="advStarsLabel">⭐ 0 Advanced Stars</span>
+          <div>
+            <h2>🚀 Advanced Skills (Class 3 India & Problem Solving)</h2>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <span class="section-stars" id="advStarsLabel">⭐ 0 Advanced Stars</span>
+            <button class="btn btn-sprint" onclick="startSprint('adv', 'sprint-adv')">⚡ 60s Class 3 Sprint</button>
+          </div>
         </div>
         <div class="skill-grid">
           <button class="skill-btn adv" onclick="startSkill('adv', 'addsub')">
@@ -360,19 +404,29 @@
             <div class="skill-desc">Solve __ + a = b and place-value clues.</div>
             <div class="skill-prog" id="prog-missing">0 right</div>
           </button>
+          <button class="skill-btn adv" onclick="startSkill('adv', 'placevalue')">
+            <div class="skill-title">4-Digit Place Value</div>
+            <div class="skill-desc">Thousands, expanded form & place vs face value.</div>
+            <div class="skill-prog" id="prog-placevalue">0 right</div>
+          </button>
           <button class="skill-btn adv" onclick="startSkill('adv', 'groups')">
-            <div class="skill-title">Equal Groups & Skip Count</div>
-            <div class="skill-desc">Count by 2s, 5s, and 10s or find total items.</div>
+            <div class="skill-title">Tables (2–15) & Division</div>
+            <div class="skill-desc">Skip counting, multiplication up to 15 & division.</div>
             <div class="skill-prog" id="prog-groups">0 right</div>
           </button>
+          <button class="skill-btn adv" onclick="startSkill('adv', 'fractions')">
+            <div class="skill-title">Visual Fractions</div>
+            <div class="skill-desc">Identify shaded parts and equal fractions.</div>
+            <div class="skill-prog" id="prog-fractions">0 right</div>
+          </button>
           <button class="skill-btn adv" onclick="startSkill('adv', 'word')">
-            <div class="skill-title">Everyday Word Problems</div>
-            <div class="skill-desc">Read real situations and pick the right math.</div>
+            <div class="skill-title">Word Problems (₹ & Units)</div>
+            <div class="skill-desc">Everyday stories, ₹ change & kg/g conversions.</div>
             <div class="skill-prog" id="prog-word">0 right</div>
           </button>
           <button class="skill-btn adv" onclick="startSkill('adv', 'mix-adv')">
             <div class="skill-title">🎲 Advanced Mixed Workout</div>
-            <div class="skill-desc">Full Grade 2+ challenge across all topics.</div>
+            <div class="skill-desc">Full Class 3 challenge across all topics.</div>
             <div class="skill-prog" id="prog-mix-adv">0 right</div>
           </button>
         </div>
@@ -384,10 +438,17 @@
         <div class="top-bar">
           <button class="btn btn-secondary" onclick="showHome()">← All Skills</button>
           <span style="font-weight:800; color:var(--muted);" id="roundCounter">Question 1 of 12</span>
-          <div style="display:flex; gap:8px;">
-            <button class="btn btn-secondary" onclick="showHint()">💡 Hint</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-secondary" id="sprintToggleBtn" onclick="toggleSprintFromWorkout()">⚡ 60s Sprint</button>
+            <button class="btn btn-secondary" id="hintBtn" onclick="showHint()">💡 Hint</button>
             <button class="btn btn-secondary" onclick="speakPrompt()">🔊 Say It</button>
           </div>
+        </div>
+
+        <div class="sprint-banner hidden" id="sprintBanner">
+          <div>⏱️ Time Left: <span class="sprint-timer" id="sprintTimer">60s</span></div>
+          <div>⚡ Score: <span id="sprintScore">0</span> pts (<span id="sprintRight">0</span> right)</div>
+          <button class="btn btn-sprint" style="padding:7px 14px; font-size:0.85rem;" onclick="startSprint(currentMode, currentSkill)">Restart 60s</button>
         </div>
 
         <div class="progress-track">
@@ -415,7 +476,7 @@
           <h2 id="summaryTitle" style="margin:4px 0;">Awesome Workout!</h2>
           <p id="summaryScore" style="font-size:1.25rem; font-weight:800; color:var(--muted);"></p>
           <div style="margin-top:20px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-            <button class="btn btn-secondary" onclick="startSkill(currentMode, currentSkill)">Practice Again</button>
+            <button class="btn btn-secondary" id="replayBtn" onclick="replayCurrent()">Practice Again</button>
             <button class="btn" style="background:#0f172a; color:#fff;" onclick="showHome()">Choose Another Skill</button>
           </div>
         </div>
@@ -440,8 +501,9 @@
   <script>
     const STORE_KEY = "math_quest_store_v2";
     const ROUND_SIZE = 12;
+    const SPRINT_SECONDS = 60;
     const ICONS = ["🦖", "🦄", "🚀", "🍓", "🐢", "⭐", "🧁", "🦋"];
-    const ALL_SKILLS = ["count", "neighbor", "compare", "mix-basic", "addsub", "missing", "groups", "word", "mix-adv"];
+    const ALL_SKILLS = ["count", "neighbor", "compare", "mix-basic", "addsub", "missing", "placevalue", "groups", "fractions", "word", "mix-adv"];
 
     function todayStr() {
       const d = new Date();
@@ -462,7 +524,7 @@
       return {
         activeId: "kid-1",
         profiles: {
-          "kid-1": { id: "kid-1", name: "Explorer 1", avatar: "🦖", basicStars: 0, advStars: 0, streak: 0, lastDay: null, voice: "", skillRight: {} }
+          "kid-1": { id: "kid-1", name: "Explorer 1", avatar: "🦖", basicStars: 0, advStars: 0, bestSprint: 0, streak: 0, lastDay: null, voice: "", skillRight: {} }
         }
       };
     }
@@ -471,14 +533,20 @@
     let voices = [];
     let currentMode = "basic";
     let currentSkill = "count";
+    let isSprint = false;
     let questions = [];
     let qIndex = 0;
     let score = 0;
+    let sprintScore = 0;
+    let timeLeft = SPRINT_SECONDS;
+    let sprintInterval = null;
+    let autoNextTimer = null;
     let locked = false;
 
     function activeProfile() {
       const p = store.profiles[store.activeId] || Object.values(store.profiles)[0];
       if (!p.skillRight) p.skillRight = {};
+      if (typeof p.bestSprint !== "number") p.bestSprint = 0;
       return p;
     }
 
@@ -496,11 +564,19 @@
       saveStore();
     }
 
+    function clearSprintTimers() {
+      clearInterval(sprintInterval);
+      clearTimeout(autoNextTimer);
+      sprintInterval = null;
+      autoNextTimer = null;
+    }
+
     function renderHomeStats() {
       const p = activeProfile();
       const totalStars = (p.basicStars || 0) + (p.advStars || 0);
       document.getElementById("profilePill").textContent = `${p.avatar} ${p.name} ▾`;
       document.getElementById("greetingTitle").textContent = `Hi ${p.name}! Pick a Math Skill`;
+      document.getElementById("bestSprintPill").textContent = `⚡ Best: ${p.bestSprint || 0}`;
       document.getElementById("streakPill").textContent = `🔥 ${p.streak || 0}-Day Streak`;
       document.getElementById("starsPill").textContent = `⭐ ${totalStars} Stars`;
       document.getElementById("basicStarsLabel").textContent = `⭐ ${p.basicStars || 0} Basic Stars`;
@@ -582,7 +658,8 @@
 
     function buildQuestionForSkill(skill) {
       if (skill === "mix-basic") return buildQuestionForSkill(pickOne(["count", "neighbor", "compare"]));
-      if (skill === "mix-adv") return buildQuestionForSkill(pickOne(["addsub", "missing", "groups", "word"]));
+      if (skill === "mix-adv") return buildQuestionForSkill(pickOne(["addsub", "missing", "placevalue", "groups", "fractions", "word"]));
+      if (skill === "sprint-adv") return buildQuestionForSkill(pickOne(["placevalue", "groups", "fractions", "word"]));
 
       const icon = pickOne(ICONS);
 
@@ -694,11 +771,62 @@
         };
       }
 
+      // Class 3: 4-Digit Place Value, Expanded Form & Place vs Face Value
+      if (skill === "placevalue") {
+        const th = randInt(1, 9);
+        const h = randInt(1, 9);
+        const t = randInt(1, 9);
+        const o = randInt(1, 9);
+        const num = th * 1000 + h * 100 + t * 10 + o;
+        const kind = randInt(1, 3);
+
+        if (kind === 1) {
+          const ans = th * 1000;
+          return {
+            prompt: `What is the place value of ${th} in ${num.toLocaleString()}?`,
+            spoken: `What is the place value of ${th} in ${num}?`,
+            equation: `${num.toLocaleString()} → ${th} in Thousands`,
+            hint: `The first digit ${th} is in the thousands place (${th} × 1,000).`,
+            answer: ans,
+            options: [th, th * 10, th * 100, th * 1000].sort(() => Math.random() - 0.5),
+            explain: `${th} is in the thousands place, so its place value is ${ans.toLocaleString()}.`
+          };
+        }
+        if (kind === 2) {
+          const ans = `${th * 1000} + ${h * 100} + ${t * 10} + ${o}`;
+          return {
+            prompt: `Pick the expanded form of ${num.toLocaleString()}:`,
+            spoken: `What is the expanded form of ${num}?`,
+            equation: `${num.toLocaleString()} = ?`,
+            hint: `Write thousands + hundreds + tens + ones.`,
+            answer: ans,
+            options: [
+              ans,
+              `${th * 100} + ${h * 10} + ${t} + ${o}`,
+              `${th * 1000} + ${t * 100} + ${h * 10} + ${o}`,
+              `${th * 1000} + ${h * 100} + ${o * 10} + ${t}`
+            ].sort(() => Math.random() - 0.5),
+            explain: `${num.toLocaleString()} expands to ${ans}.`
+          };
+        }
+        const ans = h * 100 - h;
+        return {
+          prompt: `Difference between place value and face value of ${h} in ${num.toLocaleString()}:`,
+          spoken: `What is the difference between the place value and face value of ${h} in ${num}?`,
+          equation: `Place(${h}) − Face(${h}) = ?`,
+          hint: `Place value of ${h} is ${h * 100}; face value is ${h}.`,
+          answer: ans,
+          options: [ans, h * 100, h * 100 + h, h * 90].sort(() => Math.random() - 0.5),
+          explain: `${h * 100} - ${h} = ${ans}.`
+        };
+      }
+
+      // Class 3: Tables up to 15 & Division
       if (skill === "groups") {
-        const isSkip = Math.random() < 0.5;
-        if (isSkip) {
+        const modeRoll = randInt(1, 3);
+        if (modeRoll === 1) {
           const step = pickOne([2, 5, 10]);
-          const times = randInt(3, 6);
+          const times = randInt(3, 8);
           const ans = step * times;
           return {
             prompt: `Skip count by ${step}s (${times} steps):`,
@@ -706,25 +834,91 @@
             equation: `${step} × ${times} = ?`,
             hint: `Count by ${step}: ${step}, ${step * 2}, ${step * 3}...`,
             answer: ans,
-            options: makeOptions(ans, step, 60),
+            options: makeOptions(ans, step, 80),
             explain: `${times} jumps of ${step} equals ${ans}.`
           };
         }
-        const groups = randInt(2, 5);
-        const each = randInt(2, 6);
-        const ans = groups * each;
+        if (modeRoll === 2) {
+          const a = randInt(6, 15);
+          const b = randInt(2, 10);
+          const ans = a * b;
+          return {
+            prompt: "Multiply carefully:",
+            spoken: `What is ${a} times ${b}?`,
+            equation: `${a} × ${b} = ?`,
+            hint: `Think of ${b} groups of ${a}.`,
+            answer: ans,
+            options: makeOptions(ans, 10, 150),
+            explain: `${a} × ${b} = ${ans}.`
+          };
+        }
+        const divisor = randInt(3, 12);
+        const quotient = randInt(3, 12);
+        const dividend = divisor * quotient;
         return {
-          prompt: `${groups} boxes each hold ${each} ${icon}. How many in all?`,
-          spoken: `${groups} boxes each hold ${each}. How many in all?`,
-          equation: `${groups} × ${each} = ?`,
-          hint: `Add ${each} together ${groups} times.`,
-          answer: ans,
-          options: makeOptions(ans, 4, 30),
-          explain: `${groups} groups of ${each} is ${ans}.`
+          prompt: "Divide into equal groups:",
+          spoken: `What is ${dividend} divided by ${divisor}?`,
+          equation: `${dividend} ÷ ${divisor} = ?`,
+          hint: `Which number times ${divisor} gives ${dividend}?`,
+          answer: quotient,
+          options: makeOptions(quotient, 1, 15),
+          explain: `${dividend} ÷ ${divisor} = ${quotient} because ${divisor} × ${quotient} = ${dividend}.`
         };
       }
 
-      // Word problems
+      // Class 3: Visual Fractions
+      if (skill === "fractions") {
+        const denom = pickOne([3, 4, 5, 6, 8]);
+        const numer = randInt(1, denom - 1);
+        const ans = `${numer}/${denom}`;
+        const set = new Set([ans]);
+        while (set.size < 4) {
+          const wn = randInt(1, denom);
+          const wd = pickOne([3, 4, 5, 6, 8]);
+          if (`${wn}/${wd}` !== ans) set.add(`${wn}/${wd}`);
+        }
+        return {
+          prompt: "What fraction of the bar is shaded?",
+          spoken: "What fraction of the bar is shaded?",
+          fractionBar: { denom, numer },
+          equation: `? of ${denom} equal parts`,
+          hint: `Count the shaded parts on top and total equal parts on the bottom.`,
+          answer: ans,
+          options: [...set].sort(() => Math.random() - 0.5),
+          explain: `${numer} out of ${denom} equal parts are shaded, so the fraction is ${ans}.`
+        };
+      }
+
+      // Word problems (including Indian ₹ and kg -> g)
+      const wType = randInt(1, 3);
+      if (wType === 1) {
+        const notes = randInt(2, 5) * 100;
+        const cost = randInt(110, notes - 20);
+        const ans = `₹${notes - cost}`;
+        return {
+          prompt: `Aarav pays ₹${notes} for an item costing ₹${cost}. How much change does he get?`,
+          spoken: `Aarav pays ${notes} rupees for an item costing ${cost} rupees. How much change does he get?`,
+          equation: `₹${notes} − ₹${cost} = ?`,
+          hint: `Subtract the cost (₹${cost}) from the money paid (₹${notes}).`,
+          answer: ans,
+          options: [ans, `₹${notes - cost + 10}`, `₹${notes - cost - 10}`, `₹${notes + cost}`].sort(() => Math.random() - 0.5),
+          explain: `₹${notes} - ₹${cost} = ${ans}.`
+        };
+      }
+      if (wType === 2) {
+        const kg = randInt(2, 5);
+        const grams = pickOne([250, 500, 750]);
+        const ans = `${kg * 1000 + grams} g`;
+        return {
+          prompt: `A sack weighs ${kg} kg ${grams} g. What is its total weight in grams? (1 kg = 1,000 g)`,
+          spoken: `A sack weighs ${kg} kilograms and ${grams} grams. What is its weight in grams?`,
+          equation: `${kg} kg + ${grams} g = ? g`,
+          hint: `${kg} kg = ${kg * 1000} g. Add ${grams} g.`,
+          answer: ans,
+          options: [ans, `${kg * 100 + grams} g`, `${kg * 1000 + grams / 10} g`, `${(kg + 1) * 1000} g`].sort(() => Math.random() - 0.5),
+          explain: `${kg} kg = ${kg * 1000} g, plus ${grams} g equals ${ans}.`
+        };
+      }
       const name = pickOne(["Maya", "Leo", "Aarav", "Kira"]);
       const item = pickOne(["stickers", "marbles", "books", "pencils"]);
       const start = randInt(15, 45);
@@ -742,6 +936,8 @@
     }
 
     function showHome() {
+      clearSprintTimers();
+      isSprint = false;
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       document.getElementById("homeView").classList.remove("hidden");
       document.getElementById("gameView").classList.add("hidden");
@@ -749,6 +945,8 @@
     }
 
     function startSkill(mode, skill) {
+      clearSprintTimers();
+      isSprint = false;
       currentMode = mode;
       currentSkill = skill;
       questions = Array.from({ length: ROUND_SIZE }, () => buildQuestionForSkill(skill));
@@ -760,8 +958,12 @@
       document.getElementById("gameView").classList.remove("hidden");
       document.getElementById("questionArea").classList.remove("hidden");
       document.getElementById("summaryArea").classList.add("hidden");
+      document.getElementById("sprintBanner").classList.add("hidden");
+      document.getElementById("hintBtn").classList.remove("hidden");
+      document.getElementById("sprintToggleBtn").textContent = "⚡ 60s Sprint";
 
       const fill = document.getElementById("roundProgress");
+      fill.classList.remove("sprint-fill");
       fill.classList.toggle("adv-fill", mode === "adv");
 
       const nextBtn = document.getElementById("nextBtn");
@@ -770,11 +972,74 @@
       renderQuestion();
     }
 
+    function startSprint(mode, skill) {
+      clearSprintTimers();
+      isSprint = true;
+      currentMode = mode || "adv";
+      currentSkill = skill || "sprint-adv";
+      score = 0;
+      sprintScore = 0;
+      timeLeft = SPRINT_SECONDS;
+      bumpStreak();
+
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("gameView").classList.remove("hidden");
+      document.getElementById("questionArea").classList.remove("hidden");
+      document.getElementById("summaryArea").classList.add("hidden");
+      document.getElementById("sprintBanner").classList.remove("hidden");
+      document.getElementById("hintBtn").classList.add("hidden");
+      document.getElementById("sprintToggleBtn").textContent = "🎯 12-Q Workout";
+      document.getElementById("nextBtn").classList.add("hidden");
+
+      const fill = document.getElementById("roundProgress");
+      fill.classList.remove("adv-fill");
+      fill.classList.add("sprint-fill");
+      fill.style.width = "100%";
+
+      updateSprintHud();
+      nextSprintQuestion();
+
+      sprintInterval = setInterval(() => {
+        timeLeft -= 1;
+        updateSprintHud();
+        if (timeLeft <= 0) {
+          finishSprint();
+        }
+      }, 1000);
+    }
+
+    function toggleSprintFromWorkout() {
+      if (isSprint) {
+        const fallbackSkill = currentSkill === "sprint-adv" ? "mix-adv" : currentSkill;
+        startSkill(currentMode, fallbackSkill);
+      } else {
+        startSprint(currentMode, currentMode === "adv" ? currentSkill : "sprint-adv");
+      }
+    }
+
+    function updateSprintHud() {
+      const timerEl = document.getElementById("sprintTimer");
+      timerEl.textContent = `${Math.max(0, timeLeft)}s`;
+      timerEl.classList.toggle("urgent", timeLeft <= 10);
+      document.getElementById("sprintScore").textContent = sprintScore;
+      document.getElementById("sprintRight").textContent = score;
+      document.getElementById("roundCounter").textContent = "⚡ 60-Second Lightning Sprint";
+      document.getElementById("roundProgress").style.width = `${Math.max(0, (timeLeft / SPRINT_SECONDS) * 100)}%`;
+    }
+
+    function nextSprintQuestion() {
+      questions = [buildQuestionForSkill(currentSkill)];
+      qIndex = 0;
+      renderQuestion();
+    }
+
     function renderQuestion() {
       locked = false;
       const q = questions[qIndex];
-      document.getElementById("roundCounter").textContent = `Question ${qIndex + 1} of ${ROUND_SIZE}`;
-      document.getElementById("roundProgress").style.width = `${(qIndex / ROUND_SIZE) * 100}%`;
+      if (!isSprint) {
+        document.getElementById("roundCounter").textContent = `Question ${qIndex + 1} of ${ROUND_SIZE}`;
+        document.getElementById("roundProgress").style.width = `${(qIndex / ROUND_SIZE) * 100}%`;
+      }
       document.getElementById("promptText").textContent = q.prompt;
       document.getElementById("equationDisplay").textContent = q.equation || "";
 
@@ -799,13 +1064,23 @@
           };
           stage.appendChild(el);
         }
+      } else if (q.fractionBar) {
+        const bar = document.createElement("div");
+        bar.className = "fraction-bar";
+        for (let i = 0; i < q.fractionBar.denom; i++) {
+          const cell = document.createElement("div");
+          cell.className = `frac-cell ${i < q.fractionBar.numer ? "filled" : ""}`;
+          bar.appendChild(cell);
+        }
+        stage.appendChild(bar);
       }
 
       const grid = document.getElementById("choicesGrid");
       grid.innerHTML = "";
+      const choiceClass = isSprint ? "sprint-choice" : (currentMode === "adv" ? "adv-choice" : "");
       q.options.forEach(opt => {
         const btn = document.createElement("button");
-        btn.className = `choice-btn ${currentMode === "adv" ? "adv-choice" : ""}`;
+        btn.className = `choice-btn ${choiceClass}`;
         btn.textContent = opt;
         btn.onclick = () => checkAnswer(opt, btn);
         grid.appendChild(btn);
@@ -824,29 +1099,50 @@
 
     function checkAnswer(chosen, btnEl) {
       if (locked) return;
+      if (isSprint && timeLeft <= 0) return;
       locked = true;
+
       const q = questions[qIndex];
       const allBtns = document.querySelectorAll(".choice-btn");
       allBtns.forEach(b => {
         b.disabled = true;
-        if (Number(b.textContent) === q.answer) b.classList.add("correct");
+        if (String(b.textContent) === String(q.answer)) b.classList.add("correct");
       });
 
       const fb = document.getElementById("feedbackBox");
       fb.classList.remove("hidden");
-      if (chosen === q.answer) {
+      const p = activeProfile();
+      const isRight = String(chosen) === String(q.answer);
+
+      if (isRight) {
         score++;
-        const p = activeProfile();
-        p.skillRight[currentSkill] = (p.skillRight[currentSkill] || 0) + 1;
+        if (ALL_SKILLS.includes(currentSkill)) {
+          p.skillRight[currentSkill] = (p.skillRight[currentSkill] || 0) + 1;
+        }
+        if (isSprint) {
+          const pts = currentMode === "adv" ? 15 : 10;
+          sprintScore += pts;
+          updateSprintHud();
+          fb.className = "feedback ok";
+          fb.textContent = `⚡ +${pts} pts! ${q.explain}`;
+        } else {
+          fb.className = "feedback ok";
+          fb.textContent = `Nice job! 🎉 ${q.explain}`;
+        }
         saveStore();
-        fb.className = "feedback ok";
-        fb.textContent = `Nice job! 🎉 ${q.explain}`;
       } else {
         btnEl.classList.add("wrong");
         fb.className = "feedback nope";
         fb.textContent = `Not quite — ${q.explain}`;
       }
-      document.getElementById("nextBtn").classList.remove("hidden");
+
+      if (isSprint) {
+        autoNextTimer = setTimeout(() => {
+          if (isSprint && timeLeft > 0) nextSprintQuestion();
+        }, 450);
+      } else {
+        document.getElementById("nextBtn").classList.remove("hidden");
+      }
     }
 
     function nextQuestion() {
@@ -856,6 +1152,11 @@
       } else {
         finishRound();
       }
+    }
+
+    function replayCurrent() {
+      if (isSprint) startSprint(currentMode, currentSkill);
+      else startSkill(currentMode, currentSkill);
     }
 
     function finishRound() {
@@ -873,6 +1174,28 @@
       document.getElementById("summaryStars").textContent = "⭐".repeat(earned);
       document.getElementById("summaryTitle").textContent = earned === 3 ? "Math Superstar!" : "Great Workout!";
       document.getElementById("summaryScore").textContent = `${score} / ${ROUND_SIZE} Correct (+${earned} ⭐)`;
+      document.getElementById("replayBtn").textContent = "Practice Again";
+    }
+
+    function finishSprint() {
+      clearSprintTimers();
+      locked = true;
+      document.getElementById("questionArea").classList.add("hidden");
+      document.getElementById("summaryArea").classList.remove("hidden");
+
+      const p = activeProfile();
+      const newBest = sprintScore > (p.bestSprint || 0);
+      if (newBest) p.bestSprint = sprintScore;
+      const earned = sprintScore > 0 ? Math.max(1, Math.floor(sprintScore / 25)) : 0;
+      if (currentMode === "basic") p.basicStars = (p.basicStars || 0) + earned;
+      else p.advStars = (p.advStars || 0) + earned;
+      saveStore();
+
+      document.getElementById("summaryStars").textContent = earned ? "⚡".repeat(Math.min(3, earned)) : "⏱️";
+      document.getElementById("summaryTitle").textContent = newBest ? "New Sprint Record!" : "Lightning Sprint Complete!";
+      document.getElementById("summaryScore").textContent =
+        `${sprintScore} pts (${score} right)${earned ? ` • +${earned} ⭐` : ""}`;
+      document.getElementById("replayBtn").textContent = "Run 60s Sprint Again";
     }
 
     function openProfileModal() {
@@ -887,7 +1210,7 @@
           populateVoices();
           closeProfileModal();
         };
-        row.innerHTML = `<span>${prof.avatar} <strong>${prof.name}</strong></span><span>⭐ ${(prof.basicStars || 0) + (prof.advStars || 0)}</span>`;
+        row.innerHTML = `<span>${prof.avatar} <strong>${prof.name}</strong></span><span>⭐ ${(prof.basicStars || 0) + (prof.advStars || 0)} • ⚡ ${prof.bestSprint || 0}</span>`;
         list.appendChild(row);
       });
       document.getElementById("profileModal").classList.remove("hidden");
@@ -909,6 +1232,7 @@
         avatar: avatars[Object.keys(store.profiles).length % avatars.length],
         basicStars: 0,
         advStars: 0,
+        bestSprint: 0,
         streak: 0,
         lastDay: null,
         voice: activeProfile().voice || "",
