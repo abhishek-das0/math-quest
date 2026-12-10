@@ -10,8 +10,8 @@
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
-      --basic: #0ea5e9;
-      --basic-dark: #0369a1;
+      --basic: #0284c7;
+      --basic-dark: #075985;
       --adv: #7c3aed;
       --adv-dark: #5b21b6;
       --success: #16a34a;
@@ -60,7 +60,6 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-
     .pill {
       background: #fef3c7;
       color: #92400e;
@@ -88,45 +87,49 @@
     }
 
     main {
-      max-width: 860px;
+      max-width: 920px;
       margin: 28px auto;
-      padding: 0 20px 60px;
+      padding: 0 20px 64px;
     }
 
-    .mode-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 24px;
-      margin-top: 20px;
-    }
-
-    .mode-card {
+    .section-block {
       background: var(--card);
       border-radius: 22px;
-      padding: 28px;
+      padding: 24px;
       box-shadow: var(--shadow);
-      border: 3px solid transparent;
+      margin-bottom: 22px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .section-head h2 { margin: 0; font-size: 1.35rem; }
+    .section-stars { font-weight: 800; color: #d97706; }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+    }
+    .skill-btn {
+      text-align: left;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px;
       cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
     }
-    .mode-card:hover { transform: translateY(-5px); }
-    .mode-card.basic:hover { border-color: var(--basic); }
-    .mode-card.adv:hover { border-color: var(--adv); }
-
-    .mode-badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      margin-bottom: 12px;
-    }
-    .basic .mode-badge { background: #e0f2fe; color: var(--basic-dark); }
-    .adv .mode-badge { background: #ede9fe; color: var(--adv-dark); }
-
-    .mode-card h2 { margin: 0 0 8px; font-size: 1.55rem; }
-    .mode-card p { margin: 0 0 16px; color: var(--muted); }
-    .mode-stars { font-weight: 800; color: #d97706; }
+    .skill-btn:hover { transform: translateY(-2px); }
+    .skill-btn.basic:hover { border-color: var(--basic); background: #f0f9ff; }
+    .skill-btn.adv:hover { border-color: var(--adv); background: #f5f3ff; }
+    .skill-title { font-weight: 800; font-size: 1rem; color: #0f172a; margin-bottom: 4px; }
+    .skill-desc { font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
+    .skill-prog { font-size: 0.8rem; font-weight: 700; color: #334155; }
 
     .game-card {
       background: var(--card);
@@ -148,7 +151,7 @@
       border: none;
       border-radius: 12px;
       padding: 10px 16px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -170,11 +173,7 @@
       overflow: hidden;
       margin-bottom: 22px;
     }
-    .progress-fill {
-      height: 100%;
-      background: var(--basic);
-      transition: width 0.25s ease;
-    }
+    .progress-fill { height: 100%; background: var(--basic); transition: width 0.25s ease; }
     .progress-fill.adv-fill { background: var(--adv); }
 
     .prompt-box {
@@ -182,28 +181,20 @@
       background: #f8fafc;
       border: 2px solid #e2e8f0;
       border-radius: 18px;
-      padding: 24px 18px;
-      margin-bottom: 22px;
+      padding: 22px 18px;
+      margin-bottom: 20px;
     }
-
-    .prompt-text {
-      font-size: 1.45rem;
-      font-weight: 800;
-      margin-bottom: 14px;
-      color: #0f172a;
-    }
-
+    .prompt-text { font-size: 1.35rem; font-weight: 800; margin-bottom: 12px; color: #0f172a; }
     .visual-stage {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
-      min-height: 76px;
+      gap: 10px;
+      min-height: 68px;
       align-items: center;
     }
-
     .count-item {
-      font-size: 2.5rem;
+      font-size: 2.35rem;
       padding: 6px 10px;
       border-radius: 14px;
       background: #ffffff;
@@ -212,19 +203,26 @@
       user-select: none;
       transition: transform 0.12s ease, background 0.15s ease;
     }
-    .count-item:hover { transform: scale(1.08); }
     .count-item.counted {
       background: #dcfce7;
       border-color: #16a34a;
       transform: scale(1.05);
     }
-
     .equation-display {
-      font-size: 2.2rem;
+      font-size: 2rem;
       font-weight: 900;
-      letter-spacing: 0.03em;
       color: #1e1b4b;
       margin-top: 8px;
+    }
+    .hint-box {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1e40af;
+      background: #dbeafe;
+      padding: 8px 14px;
+      border-radius: 10px;
+      display: inline-block;
     }
 
     .choices-grid {
@@ -232,36 +230,21 @@
       grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 14px;
     }
-
     .choice-btn {
-      padding: 18px 14px;
+      padding: 16px 14px;
       border-radius: 16px;
       border: 2px solid #cbd5e1;
       background: #ffffff;
-      font-size: 1.4rem;
+      font-size: 1.3rem;
       font-weight: 800;
       color: #0f172a;
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .choice-btn:hover:not(:disabled) {
-      border-color: var(--basic);
-      background: #f0f9ff;
-    }
-    .choice-btn.adv-choice:hover:not(:disabled) {
-      border-color: var(--adv);
-      background: #f5f3ff;
-    }
-    .choice-btn.correct {
-      background: var(--success-bg);
-      border-color: var(--success);
-      color: #14532d;
-    }
-    .choice-btn.wrong {
-      background: var(--danger-bg);
-      border-color: var(--danger);
-      color: #7f1d1d;
-    }
+    .choice-btn:hover:not(:disabled) { border-color: var(--basic); background: #f0f9ff; }
+    .choice-btn.adv-choice:hover:not(:disabled) { border-color: var(--adv); background: #f5f3ff; }
+    .choice-btn.correct { background: var(--success-bg); border-color: var(--success); color: #14532d; }
+    .choice-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
 
     .feedback {
       margin-top: 18px;
@@ -314,7 +297,7 @@
       <span class="brand-icon">🧮</span>
       <div>
         <h1>Math Quest</h1>
-        <p>Basic & Advanced Fun</p>
+        <p>12-Question Skill Workouts</p>
       </div>
     </div>
     <div class="stats-bar">
@@ -327,24 +310,71 @@
 
   <main>
     <section id="homeView">
-      <div style="text-align:center;">
-        <h2 id="greetingTitle" style="margin:0 0 6px; font-size:1.75rem;">Choose Your Math Adventure</h2>
-        <p style="margin:0; color:var(--muted);">Tap to count pictures in Basic, or solve puzzles in Advanced!</p>
+      <div style="text-align:center; margin-bottom:22px;">
+        <h2 id="greetingTitle" style="margin:0 0 6px; font-size:1.75rem;">Pick a Math Skill</h2>
+        <p style="margin:0; color:var(--muted);">Each workout has 12 questions, hints, and step-by-step explanations.</p>
       </div>
 
-      <div class="mode-grid">
-        <div class="mode-card basic" onclick="startRound('basic')">
-          <span class="mode-badge">BASIC • VISUAL & COUNTING</span>
-          <h2>🐣 Counting & Numbers</h2>
-          <p>Tap emojis to count one by one, find numbers up to 10, and spot one more or one less.</p>
-          <div class="mode-stars" id="basicStarsLabel">⭐ 0 Basic Stars</div>
+      <div class="section-block">
+        <div class="section-head">
+          <h2>🐣 Basic Skills (Visual & Number Sense)</h2>
+          <span class="section-stars" id="basicStarsLabel">⭐ 0 Basic Stars</span>
         </div>
+        <div class="skill-grid">
+          <button class="skill-btn basic" onclick="startSkill('basic', 'count')">
+            <div class="skill-title">Tap & Count (1–12)</div>
+            <div class="skill-desc">Tap each picture to count out loud.</div>
+            <div class="skill-prog" id="prog-count">0 right</div>
+          </button>
+          <button class="skill-btn basic" onclick="startSkill('basic', 'neighbor')">
+            <div class="skill-title">1 More & 1 Less</div>
+            <div class="skill-desc">Find the number right after or before.</div>
+            <div class="skill-prog" id="prog-neighbor">0 right</div>
+          </button>
+          <button class="skill-btn basic" onclick="startSkill('basic', 'compare')">
+            <div class="skill-title">Which Group Has More?</div>
+            <div class="skill-desc">Compare two groups and spot the bigger number.</div>
+            <div class="skill-prog" id="prog-compare">0 right</div>
+          </button>
+          <button class="skill-btn basic" onclick="startSkill('basic', 'mix-basic')">
+            <div class="skill-title">🎲 Basic Mixed Workout</div>
+            <div class="skill-desc">All basic counting & number skills together.</div>
+            <div class="skill-prog" id="prog-mix-basic">0 right</div>
+          </button>
+        </div>
+      </div>
 
-        <div class="mode-card adv" onclick="startRound('adv')">
-          <span class="mode-badge">ADVANCED • GRADE 2+</span>
-          <h2>🚀 Puzzles & Big Math</h2>
-          <p>Practice two-digit sums and differences, missing numbers, equal groups, and word clues.</p>
-          <div class="mode-stars" id="advStarsLabel">⭐ 0 Advanced Stars</div>
+      <div class="section-block">
+        <div class="section-head">
+          <h2>🚀 Advanced Skills (Grade 2+ Problem Solving)</h2>
+          <span class="section-stars" id="advStarsLabel">⭐ 0 Advanced Stars</span>
+        </div>
+        <div class="skill-grid">
+          <button class="skill-btn adv" onclick="startSkill('adv', 'addsub')">
+            <div class="skill-title">2-Digit Add & Subtract</div>
+            <div class="skill-desc">Sums and differences up to 99 with regrouping.</div>
+            <div class="skill-prog" id="prog-addsub">0 right</div>
+          </button>
+          <button class="skill-btn adv" onclick="startSkill('adv', 'missing')">
+            <div class="skill-title">Missing Number & Tens</div>
+            <div class="skill-desc">Solve __ + a = b and place-value clues.</div>
+            <div class="skill-prog" id="prog-missing">0 right</div>
+          </button>
+          <button class="skill-btn adv" onclick="startSkill('adv', 'groups')">
+            <div class="skill-title">Equal Groups & Skip Count</div>
+            <div class="skill-desc">Count by 2s, 5s, and 10s or find total items.</div>
+            <div class="skill-prog" id="prog-groups">0 right</div>
+          </button>
+          <button class="skill-btn adv" onclick="startSkill('adv', 'word')">
+            <div class="skill-title">Everyday Word Problems</div>
+            <div class="skill-desc">Read real situations and pick the right math.</div>
+            <div class="skill-prog" id="prog-word">0 right</div>
+          </button>
+          <button class="skill-btn adv" onclick="startSkill('adv', 'mix-adv')">
+            <div class="skill-title">🎲 Advanced Mixed Workout</div>
+            <div class="skill-desc">Full Grade 2+ challenge across all topics.</div>
+            <div class="skill-prog" id="prog-mix-adv">0 right</div>
+          </button>
         </div>
       </div>
     </section>
@@ -352,9 +382,12 @@
     <section id="gameView" class="hidden">
       <div class="game-card">
         <div class="top-bar">
-          <button class="btn btn-secondary" onclick="showHome()">← All Modes</button>
-          <span style="font-weight:800; color:var(--muted);" id="roundCounter">Question 1 of 8</span>
-          <button class="btn btn-secondary" onclick="speakPrompt()">🔊 Say It</button>
+          <button class="btn btn-secondary" onclick="showHome()">← All Skills</button>
+          <span style="font-weight:800; color:var(--muted);" id="roundCounter">Question 1 of 12</span>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-secondary" onclick="showHint()">💡 Hint</button>
+            <button class="btn btn-secondary" onclick="speakPrompt()">🔊 Say It</button>
+          </div>
         </div>
 
         <div class="progress-track">
@@ -366,6 +399,7 @@
             <div class="prompt-text" id="promptText"></div>
             <div class="visual-stage" id="visualStage"></div>
             <div class="equation-display" id="equationDisplay"></div>
+            <div class="hint-box hidden" id="hintBox"></div>
           </div>
 
           <div class="choices-grid" id="choicesGrid"></div>
@@ -378,11 +412,11 @@
 
         <div class="summary-box hidden" id="summaryArea">
           <div class="summary-stars" id="summaryStars">⭐⭐⭐</div>
-          <h2 id="summaryTitle" style="margin:4px 0;">Awesome Math!</h2>
+          <h2 id="summaryTitle" style="margin:4px 0;">Awesome Workout!</h2>
           <p id="summaryScore" style="font-size:1.25rem; font-weight:800; color:var(--muted);"></p>
           <div style="margin-top:20px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-            <button class="btn btn-secondary" id="playAgainBtn" onclick="startRound(currentMode)">Play Again</button>
-            <button class="btn btn-primary" style="background:#0f172a; color:#fff;" onclick="showHome()">Choose Mode</button>
+            <button class="btn btn-secondary" onclick="startSkill(currentMode, currentSkill)">Practice Again</button>
+            <button class="btn" style="background:#0f172a; color:#fff;" onclick="showHome()">Choose Another Skill</button>
           </div>
         </div>
       </div>
@@ -404,9 +438,10 @@
   </div>
 
   <script>
-    const STORE_KEY = "math_quest_store_v1";
-    const ROUND_SIZE = 8;
+    const STORE_KEY = "math_quest_store_v2";
+    const ROUND_SIZE = 12;
     const ICONS = ["🦖", "🦄", "🚀", "🍓", "🐢", "⭐", "🧁", "🦋"];
+    const ALL_SKILLS = ["count", "neighbor", "compare", "mix-basic", "addsub", "missing", "groups", "word", "mix-adv"];
 
     function todayStr() {
       const d = new Date();
@@ -427,7 +462,7 @@
       return {
         activeId: "kid-1",
         profiles: {
-          "kid-1": { id: "kid-1", name: "Explorer 1", avatar: "🦖", basicStars: 0, advStars: 0, streak: 0, lastDay: null, voice: "" }
+          "kid-1": { id: "kid-1", name: "Explorer 1", avatar: "🦖", basicStars: 0, advStars: 0, streak: 0, lastDay: null, voice: "", skillRight: {} }
         }
       };
     }
@@ -435,18 +470,21 @@
     let store = loadStore();
     let voices = [];
     let currentMode = "basic";
+    let currentSkill = "count";
     let questions = [];
     let qIndex = 0;
     let score = 0;
     let locked = false;
 
     function activeProfile() {
-      return store.profiles[store.activeId] || Object.values(store.profiles)[0];
+      const p = store.profiles[store.activeId] || Object.values(store.profiles)[0];
+      if (!p.skillRight) p.skillRight = {};
+      return p;
     }
 
     function saveStore() {
       localStorage.setItem(STORE_KEY, JSON.stringify(store));
-      renderHeader();
+      renderHomeStats();
     }
 
     function bumpStreak() {
@@ -458,15 +496,20 @@
       saveStore();
     }
 
-    function renderHeader() {
+    function renderHomeStats() {
       const p = activeProfile();
-      const total = (p.basicStars || 0) + (p.advStars || 0);
+      const totalStars = (p.basicStars || 0) + (p.advStars || 0);
       document.getElementById("profilePill").textContent = `${p.avatar} ${p.name} ▾`;
-      document.getElementById("greetingTitle").textContent = `Hi ${p.name}! Choose Your Math Adventure`;
+      document.getElementById("greetingTitle").textContent = `Hi ${p.name}! Pick a Math Skill`;
       document.getElementById("streakPill").textContent = `🔥 ${p.streak || 0}-Day Streak`;
-      document.getElementById("starsPill").textContent = `⭐ ${total} Stars`;
+      document.getElementById("starsPill").textContent = `⭐ ${totalStars} Stars`;
       document.getElementById("basicStarsLabel").textContent = `⭐ ${p.basicStars || 0} Basic Stars`;
       document.getElementById("advStarsLabel").textContent = `⭐ ${p.advStars || 0} Advanced Stars`;
+
+      ALL_SKILLS.forEach(sk => {
+        const el = document.getElementById("prog-" + sk);
+        if (el) el.textContent = `${p.skillRight[sk] || 0} right`;
+      });
     }
 
     function populateVoices() {
@@ -512,130 +555,189 @@
 
     function speakPrompt() {
       const q = questions[qIndex];
-      if (!q) return;
-      speakText(q.spoken || q.prompt);
+      if (q) speakText(q.spoken || q.prompt);
     }
 
     function randInt(min, max) {
       return Math.floor(Math.random() * (max - min + 1)) + min;
     }
 
+    function pickOne(arr) {
+      return arr[randInt(0, arr.length - 1)];
+    }
+
     function makeOptions(answer, minVal, maxVal) {
       const set = new Set([answer]);
+      let guard = 0;
+      while (set.size < 4 && guard < 60) {
+        guard++;
+        const cand = randInt(Math.max(minVal, answer - 6), Math.min(maxVal, answer + 6));
+        set.add(cand);
+      }
       while (set.size < 4) {
-        const cand = randInt(Math.max(0, answer - 6), answer + 6);
-        if (cand >= minVal && cand <= maxVal) set.add(cand);
-        else set.add(randInt(minVal, maxVal));
+        set.add(randInt(minVal, maxVal));
       }
       return [...set].sort(() => Math.random() - 0.5);
     }
 
-    function generateBasicQuestion() {
-      const kind = randInt(0, 2);
-      const icon = ICONS[randInt(0, ICONS.length - 1)];
+    function buildQuestionForSkill(skill) {
+      if (skill === "mix-basic") return buildQuestionForSkill(pickOne(["count", "neighbor", "compare"]));
+      if (skill === "mix-adv") return buildQuestionForSkill(pickOne(["addsub", "missing", "groups", "word"]));
 
-      if (kind === 0) {
-        const count = randInt(1, 10);
+      const icon = pickOne(ICONS);
+
+      if (skill === "count") {
+        const n = randInt(1, 12);
         return {
-          prompt: `Tap each ${icon} to count how many there are!`,
+          prompt: `Tap each ${icon} to count how many there are:`,
           spoken: `Count how many ${icon} there are.`,
           tapCountItems: true,
-          count,
+          count: n,
           icon,
           equation: "",
-          answer: count,
-          options: makeOptions(count, 1, 10),
-          hint: `There are ${count} ${icon}!`
+          hint: `Tap each picture once: 1, 2, 3... up to ${n}.`,
+          answer: n,
+          options: makeOptions(n, 1, 12),
+          explain: `There are ${n} ${icon} in total.`
         };
       }
 
-      if (kind === 1) {
-        const base = randInt(1, 8);
-        const addOne = Math.random() < 0.5;
-        const ans = addOne ? base + 1 : base - 1;
-        const safeBase = addOne ? base : Math.max(2, base);
-        const realAns = addOne ? safeBase + 1 : safeBase - 1;
+      if (skill === "neighbor") {
+        const isMore = Math.random() < 0.5;
+        const base = isMore ? randInt(1, 19) : randInt(2, 20);
+        const ans = isMore ? base + 1 : base - 1;
         return {
-          prompt: addOne ? `What is 1 more than ${safeBase}?` : `What is 1 less than ${safeBase}?`,
-          spoken: addOne ? `What is 1 more than ${safeBase}?` : `What is 1 less than ${safeBase}?`,
-          tapCountItems: false,
-          count: realAns,
-          icon,
-          equation: addOne ? `${safeBase} + 1 = ?` : `${safeBase} - 1 = ?`,
-          answer: realAns,
-          options: makeOptions(realAns, 0, 10),
-          hint: `${realAns} is the answer!`
-        };
-      }
-
-      const a = randInt(1, 5);
-      const b = randInt(1, 5);
-      const sum = a + b;
-      return {
-        prompt: `Put ${a} and ${b} together!`,
-        spoken: `What is ${a} plus ${b}?`,
-        tapCountItems: false,
-        count: sum,
-        icon,
-        equation: `${a} + ${b} = ?`,
-        answer: sum,
-        options: makeOptions(sum, 2, 10),
-        hint: `${a} + ${b} equals ${sum}.`
-      };
-    }
-
-    function generateAdvancedQuestion() {
-      const kind = randInt(0, 3);
-      if (kind === 0) {
-        const a = randInt(12, 58);
-        const b = randInt(11, 39);
-        const ans = a + b;
-        return {
-          prompt: "Add carefully:",
-          spoken: `What is ${a} plus ${b}?`,
-          equation: `${a} + ${b} = ?`,
+          prompt: isMore ? `What number comes right after ${base}?` : `What number comes right before ${base}?`,
+          spoken: isMore ? `What number comes right after ${base}?` : `What number comes right before ${base}?`,
+          equation: isMore ? `${base} → ?` : `? ← ${base}`,
+          hint: isMore ? `Count one step forward from ${base}.` : `Count one step backward from ${base}.`,
           answer: ans,
-          options: makeOptions(ans, 20, 100),
-          hint: `${a} + ${b} = ${ans}.`
+          options: makeOptions(ans, 1, 20),
+          explain: isMore ? `One more than ${base} is ${ans}.` : `One less than ${base} is ${ans}.`
         };
       }
-      if (kind === 1) {
-        const a = randInt(35, 95);
-        const b = randInt(10, a - 5);
+
+      if (skill === "compare") {
+        const a = randInt(2, 12);
+        let b = randInt(2, 12);
+        if (b === a) b = a === 12 ? 10 : a + 1;
+        const ans = Math.max(a, b);
+        const minVal = Math.min(a, b);
+        return {
+          prompt: `Which number is bigger: ${a} or ${b}?`,
+          spoken: `Which number is bigger, ${a} or ${b}?`,
+          equation: `${a}   vs   ${b}`,
+          hint: `Compare how many items each number stands for.`,
+          answer: ans,
+          options: makeOptions(ans, 1, 15),
+          explain: `${ans} is bigger than ${minVal}.`
+        };
+      }
+
+      if (skill === "addsub") {
+        const isAdd = Math.random() < 0.55;
+        if (isAdd) {
+          const a = randInt(14, 68);
+          const b = randInt(12, 29);
+          const ans = a + b;
+          return {
+            prompt: "Add the tens and ones:",
+            spoken: `What is ${a} plus ${b}?`,
+            equation: `${a} + ${b} = ?`,
+            hint: `Add the ones first, then add the tens.`,
+            answer: ans,
+            options: makeOptions(ans, 20, 99),
+            explain: `${a} + ${b} = ${ans}.`
+          };
+        }
+        const a = randInt(32, 95);
+        const b = randInt(11, a - 4);
         const ans = a - b;
         return {
           prompt: "Subtract carefully:",
           spoken: `What is ${a} minus ${b}?`,
           equation: `${a} - ${b} = ?`,
+          hint: `Start at ${a} and count back ${b}, or check ${ans} + ${b}.`,
           answer: ans,
           options: makeOptions(ans, 1, 90),
-          hint: `${a} - ${b} = ${ans}.`
+          explain: `${a} - ${b} = ${ans} because ${ans} + ${b} = ${a}.`
         };
       }
-      if (kind === 2) {
-        const part = randInt(8, 25);
-        const missing = randInt(5, 20);
+
+      if (skill === "missing") {
+        const isPlace = Math.random() < 0.35;
+        if (isPlace) {
+          const tens = randInt(2, 9);
+          const ones = randInt(1, 9);
+          const ans = tens * 10 + ones;
+          return {
+            prompt: "Build the number from tens and ones:",
+            spoken: `What number is ${tens} tens and ${ones} ones?`,
+            equation: `${tens} tens + ${ones} ones = ?`,
+            hint: `${tens} tens equals ${tens * 10}.`,
+            answer: ans,
+            options: makeOptions(ans, 20, 99),
+            explain: `${tens} tens (${tens * 10}) + ${ones} ones = ${ans}.`
+          };
+        }
+        const part = randInt(10, 45);
+        const missing = randInt(6, 25);
         const total = part + missing;
         return {
           prompt: "Find the missing number:",
-          spoken: `${part} plus what number equals ${total}?`,
+          spoken: `${part} plus what equals ${total}?`,
           equation: `${part} + [ ? ] = ${total}`,
+          hint: `Subtract ${part} from ${total} to find the missing part.`,
           answer: missing,
-          options: makeOptions(missing, 1, 35),
-          hint: `${total} - ${part} = ${missing}.`
+          options: makeOptions(missing, 1, 40),
+          explain: `${total} - ${part} = ${missing}, so ${part} + ${missing} = ${total}.`
         };
       }
-      const groups = randInt(2, 5);
-      const perGroup = randInt(2, 6);
-      const ans = groups * perGroup;
-      const emoji = ICONS[randInt(0, ICONS.length - 1)];
+
+      if (skill === "groups") {
+        const isSkip = Math.random() < 0.5;
+        if (isSkip) {
+          const step = pickOne([2, 5, 10]);
+          const times = randInt(3, 6);
+          const ans = step * times;
+          return {
+            prompt: `Skip count by ${step}s (${times} steps):`,
+            spoken: `What do you get when you count by ${step}s ${times} times?`,
+            equation: `${step} × ${times} = ?`,
+            hint: `Count by ${step}: ${step}, ${step * 2}, ${step * 3}...`,
+            answer: ans,
+            options: makeOptions(ans, step, 60),
+            explain: `${times} jumps of ${step} equals ${ans}.`
+          };
+        }
+        const groups = randInt(2, 5);
+        const each = randInt(2, 6);
+        const ans = groups * each;
+        return {
+          prompt: `${groups} boxes each hold ${each} ${icon}. How many in all?`,
+          spoken: `${groups} boxes each hold ${each}. How many in all?`,
+          equation: `${groups} × ${each} = ?`,
+          hint: `Add ${each} together ${groups} times.`,
+          answer: ans,
+          options: makeOptions(ans, 4, 30),
+          explain: `${groups} groups of ${each} is ${ans}.`
+        };
+      }
+
+      // Word problems
+      const name = pickOne(["Maya", "Leo", "Aarav", "Kira"]);
+      const item = pickOne(["stickers", "marbles", "books", "pencils"]);
+      const start = randInt(15, 45);
+      const addAmt = randInt(7, 18);
+      const ans = start + addAmt;
       return {
-        prompt: `${groups} teams each have ${perGroup} ${emoji}. How many in all?`,
-        spoken: `${groups} teams each have ${perGroup}. How many in all?`,
-        equation: `${groups} × ${perGroup} = ?`,
+        prompt: `${name} has ${start} ${item} and gets ${addAmt} more. How many now?`,
+        spoken: `${name} has ${start} ${item} and gets ${addAmt} more. How many now?`,
+        equation: `${start} + ${addAmt} = ?`,
+        hint: `"Gets more" means you add ${start} and ${addAmt}.`,
         answer: ans,
-        options: makeOptions(ans, 4, 30),
-        hint: `${groups} groups of ${perGroup} make ${ans}.`
+        options: makeOptions(ans, 20, 75),
+        explain: `${start} + ${addAmt} = ${ans} ${item}.`
       };
     }
 
@@ -643,14 +745,13 @@
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       document.getElementById("homeView").classList.remove("hidden");
       document.getElementById("gameView").classList.add("hidden");
-      renderHeader();
+      renderHomeStats();
     }
 
-    function startRound(mode) {
+    function startSkill(mode, skill) {
       currentMode = mode;
-      questions = Array.from({ length: ROUND_SIZE }, () =>
-        mode === "basic" ? generateBasicQuestion() : generateAdvancedQuestion()
-      );
+      currentSkill = skill;
+      questions = Array.from({ length: ROUND_SIZE }, () => buildQuestionForSkill(skill));
       qIndex = 0;
       score = 0;
       bumpStreak();
@@ -676,6 +777,10 @@
       document.getElementById("roundProgress").style.width = `${(qIndex / ROUND_SIZE) * 100}%`;
       document.getElementById("promptText").textContent = q.prompt;
       document.getElementById("equationDisplay").textContent = q.equation || "";
+
+      const hintBox = document.getElementById("hintBox");
+      hintBox.classList.add("hidden");
+      hintBox.textContent = `💡 Hint: ${q.hint}`;
 
       const stage = document.getElementById("visualStage");
       stage.innerHTML = "";
@@ -708,8 +813,13 @@
 
       const fb = document.getElementById("feedbackBox");
       fb.classList.add("hidden");
-      document.getElementById("nextBtn").classList.add("hidden");
-      document.getElementById("nextBtn").textContent = qIndex === ROUND_SIZE - 1 ? "See Stars 🏆" : "Next →";
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.classList.add("hidden");
+      nextBtn.textContent = qIndex === ROUND_SIZE - 1 ? "See Stars 🏆" : "Next →";
+    }
+
+    function showHint() {
+      document.getElementById("hintBox").classList.remove("hidden");
     }
 
     function checkAnswer(chosen, btnEl) {
@@ -726,12 +836,15 @@
       fb.classList.remove("hidden");
       if (chosen === q.answer) {
         score++;
+        const p = activeProfile();
+        p.skillRight[currentSkill] = (p.skillRight[currentSkill] || 0) + 1;
+        saveStore();
         fb.className = "feedback ok";
-        fb.textContent = `Spot on! 🎉 ${q.hint}`;
+        fb.textContent = `Nice job! 🎉 ${q.explain}`;
       } else {
         btnEl.classList.add("wrong");
         fb.className = "feedback nope";
-        fb.textContent = `Good try! ${q.hint}`;
+        fb.textContent = `Not quite — ${q.explain}`;
       }
       document.getElementById("nextBtn").classList.remove("hidden");
     }
@@ -758,7 +871,7 @@
       saveStore();
 
       document.getElementById("summaryStars").textContent = "⭐".repeat(earned);
-      document.getElementById("summaryTitle").textContent = earned === 3 ? "Math Superstar!" : "Nice Work!";
+      document.getElementById("summaryTitle").textContent = earned === 3 ? "Math Superstar!" : "Great Workout!";
       document.getElementById("summaryScore").textContent = `${score} / ${ROUND_SIZE} Correct (+${earned} ⭐)`;
     }
 
@@ -798,7 +911,8 @@
         advStars: 0,
         streak: 0,
         lastDay: null,
-        voice: activeProfile().voice || ""
+        voice: activeProfile().voice || "",
+        skillRight: {}
       };
       store.activeId = id;
       inp.value = "";
@@ -810,7 +924,7 @@
       populateVoices();
       window.speechSynthesis.onvoiceschanged = populateVoices;
     }
-    renderHeader();
+    renderHomeStats();
   </script>
 </body>
 </html>
