@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Quest — Basic & Advanced</title>
+  <style>
+    :root {
+      --bg: #f6f9ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --basic: #0ea5e9;
+      --basic-dark: #0369a1;
+      --adv: #7c3aed;
+      --adv-dark: #5b21b6;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.09);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 2px solid #e2e8f0;
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .brand-icon { font-size: 32px; }
+    .brand h1 { margin: 0; font-size: 1.35rem; color: #1e1b4b; }
+    .brand p { margin: 0; font-size: 0.82rem; color: var(--muted); }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+    .pill.streak-pill { background: #ffedd5; color: #9a3412; }
+    .pill.profile-pill {
+      background: #f3e8ff;
+      color: #6b21a8;
+      border: 2px solid #d8b4fe;
+      cursor: pointer;
+    }
+
+    .voice-select {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      max-width: 195px;
+    }
+
+    main {
+      max-width: 860px;
+      margin: 28px auto;
+      padding: 0 20px 60px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .mode-card {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border: 3px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .mode-card:hover { transform: translateY(-5px); }
+    .mode-card.basic:hover { border-color: var(--basic); }
+    .mode-card.adv:hover { border-color: var(--adv); }
+
+    .mode-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .basic .mode-badge { background: #e0f2fe; color: var(--basic-dark); }
+    .adv .mode-badge { background: #ede9fe; color: var(--adv-dark); }
+
+    .mode-card h2 { margin: 0 0 8px; font-size: 1.55rem; }
+    .mode-card p { margin: 0 0 16px; color: var(--muted); }
+    .mode-stars { font-weight: 800; color: #d97706; }
+
+    .game-card {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-secondary { background: #f1f5f9; color: #334155; }
+    .btn-secondary:hover { background: #e2e8f0; }
+    .btn-basic { background: var(--basic); color: #ffffff; }
+    .btn-basic:hover { background: var(--basic-dark); }
+    .btn-adv { background: var(--adv); color: #ffffff; }
+    .btn-adv:hover { background: var(--adv-dark); }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--basic);
+      transition: width 0.25s ease;
+    }
+    .progress-fill.adv-fill { background: var(--adv); }
+
+    .prompt-box {
+      text-align: center;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 24px 18px;
+      margin-bottom: 22px;
+    }
+
+    .prompt-text {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: #0f172a;
+    }
+
+    .visual-stage {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      min-height: 76px;
+      align-items: center;
+    }
+
+    .count-item {
+      font-size: 2.5rem;
+      padding: 6px 10px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .count-item:hover { transform: scale(1.08); }
+    .count-item.counted {
+      background: #dcfce7;
+      border-color: #16a34a;
+      transform: scale(1.05);
+    }
+
+    .equation-display {
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      color: #1e1b4b;
+      margin-top: 8px;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 14px;
+    }
+
+    .choice-btn {
+      padding: 18px 14px;
+      border-radius: 16px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #0f172a;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--basic);
+      background: #f0f9ff;
+    }
+    .choice-btn.adv-choice:hover:not(:disabled) {
+      border-color: var(--adv);
+      background: #f5f3ff;
+    }
+    .choice-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+    }
+    .choice-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .feedback {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .feedback.ok { background: var(--success-bg); color: #14532d; }
+    .feedback.nope { background: #fef3c7; color: #78350f; }
+
+    .summary-box { text-align: center; padding: 16px 0; }
+    .summary-stars { font-size: 3.2rem; margin: 10px 0; }
+    .hidden { display: none !important; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 24px;
+      max-width: 420px;
+      width: 100%;
+    }
+    .profile-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .profile-row.active { border-color: var(--adv); background: #f5f3ff; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand" onclick="showHome()">
+      <span class="brand-icon">🧮</span>
+      <div>
+        <h1>Math Quest</h1>
+        <p>Basic & Advanced Fun</p>
+      </div>
+    </div>
+    <div class="stats-bar">
+      <button class="pill profile-pill" id="profilePill" onclick="openProfileModal()">🦖 Explorer 1 ▾</button>
+      <select id="voiceSelect" class="voice-select" onchange="onVoiceChange()"></select>
+      <div class="pill streak-pill" id="streakPill">🔥 0-Day Streak</div>
+      <div class="pill" id="starsPill">⭐ 0 Stars</div>
+    </div>
+  </header>
+
+  <main>
+    <section id="homeView">
+      <div style="text-align:center;">
+        <h2 id="greetingTitle" style="margin:0 0 6px; font-size:1.75rem;">Choose Your Math Adventure</h2>
+        <p style="margin:0; color:var(--muted);">Tap to count pictures in Basic, or solve puzzles in Advanced!</p>
+      </div>
+
+      <div class="mode-grid">
+        <div class="mode-card basic" onclick="startRound('basic')">
+          <span class="mode-badge">BASIC • VISUAL & COUNTING</span>
+          <h2>🐣 Counting & Numbers</h2>
+          <p>Tap emojis to count one by one, find numbers up to 10, and spot one more or one less.</p>
+          <div class="mode-stars" id="basicStarsLabel">⭐ 0 Basic Stars</div>
+        </div>
+
+        <div class="mode-card adv" onclick="startRound('adv')">
+          <span class="mode-badge">ADVANCED • GRADE 2+</span>
+          <h2>🚀 Puzzles & Big Math</h2>
+          <p>Practice two-digit sums and differences, missing numbers, equal groups, and word clues.</p>
+          <div class="mode-stars" id="advStarsLabel">⭐ 0 Advanced Stars</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameView" class="hidden">
+      <div class="game-card">
+        <div class="top-bar">
+          <button class="btn btn-secondary" onclick="showHome()">← All Modes</button>
+          <span style="font-weight:800; color:var(--muted);" id="roundCounter">Question 1 of 8</span>
+          <button class="btn btn-secondary" onclick="speakPrompt()">🔊 Say It</button>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="roundProgress"></div>
+        </div>
+
+        <div id="questionArea">
+          <div class="prompt-box">
+            <div class="prompt-text" id="promptText"></div>
+            <div class="visual-stage" id="visualStage"></div>
+            <div class="equation-display" id="equationDisplay"></div>
+          </div>
+
+          <div class="choices-grid" id="choicesGrid"></div>
+          <div class="feedback hidden" id="feedbackBox"></div>
+
+          <div style="margin-top:18px; text-align:right;">
+            <button class="btn btn-basic hidden" id="nextBtn" onclick="nextQuestion()">Next →</button>
+          </div>
+        </div>
+
+        <div class="summary-box hidden" id="summaryArea">
+          <div class="summary-stars" id="summaryStars">⭐⭐⭐</div>
+          <h2 id="summaryTitle" style="margin:4px 0;">Awesome Math!</h2>
+          <p id="summaryScore" style="font-size:1.25rem; font-weight:800; color:var(--muted);"></p>
+          <div style="margin-top:20px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+            <button class="btn btn-secondary" id="playAgainBtn" onclick="startRound(currentMode)">Play Again</button>
+            <button class="btn btn-primary" style="background:#0f172a; color:#fff;" onclick="showHome()">Choose Mode</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="profileModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeProfileModal()">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0;">Reader Profiles</h3>
+        <button class="btn btn-secondary" onclick="closeProfileModal()">✕</button>
+      </div>
+      <div id="profileList"></div>
+      <div style="display:flex; gap:8px; margin-top:12px;">
+        <input id="newNameInput" type="text" placeholder="New kid's name..." style="flex:1; padding:10px; border-radius:10px; border:2px solid #cbd5e1;" />
+        <button class="btn btn-adv" onclick="addProfile()">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORE_KEY = "math_quest_store_v1";
+    const ROUND_SIZE = 8;
+    const ICONS = ["🦖", "🦄", "🚀", "🍓", "🐢", "⭐", "🧁", "🦋"];
+
+    function todayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function yesterdayStr() {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function loadStore() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORE_KEY));
+        if (raw && raw.profiles && Object.keys(raw.profiles).length) return raw;
+      } catch (e) {}
+      return {
+        activeId: "kid-1",
+        profiles: {
+          "kid-1": { id: "kid-1", name: "Explorer 1", avatar: "🦖", basicStars: 0, advStars: 0, streak: 0, lastDay: null, voice: "" }
+        }
+      };
+    }
+
+    let store = loadStore();
+    let voices = [];
+    let currentMode = "basic";
+    let questions = [];
+    let qIndex = 0;
+    let score = 0;
+    let locked = false;
+
+    function activeProfile() {
+      return store.profiles[store.activeId] || Object.values(store.profiles)[0];
+    }
+
+    function saveStore() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(store));
+      renderHeader();
+    }
+
+    function bumpStreak() {
+      const p = activeProfile();
+      const t = todayStr();
+      if (p.lastDay === t) return;
+      p.streak = p.lastDay === yesterdayStr() ? (p.streak || 0) + 1 : 1;
+      p.lastDay = t;
+      saveStore();
+    }
+
+    function renderHeader() {
+      const p = activeProfile();
+      const total = (p.basicStars || 0) + (p.advStars || 0);
+      document.getElementById("profilePill").textContent = `${p.avatar} ${p.name} ▾`;
+      document.getElementById("greetingTitle").textContent = `Hi ${p.name}! Choose Your Math Adventure`;
+      document.getElementById("streakPill").textContent = `🔥 ${p.streak || 0}-Day Streak`;
+      document.getElementById("starsPill").textContent = `⭐ ${total} Stars`;
+      document.getElementById("basicStarsLabel").textContent = `⭐ ${p.basicStars || 0} Basic Stars`;
+      document.getElementById("advStarsLabel").textContent = `⭐ ${p.advStars || 0} Advanced Stars`;
+    }
+
+    function populateVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const all = window.speechSynthesis.getVoices() || [];
+      const en = all.filter(v => /^en[-_]/i.test(v.lang));
+      voices = [...(en.length ? en : all)].sort((a, b) => {
+        const rank = v => /google us english/i.test(v.name) ? 0 : /samantha/i.test(v.name) ? 1 : 2;
+        return rank(a) - rank(b) || a.name.localeCompare(b.name);
+      });
+      const sel = document.getElementById("voiceSelect");
+      const p = activeProfile();
+      sel.innerHTML = voices.length ? "" : `<option value="">Default Voice</option>`;
+      voices.forEach(v => {
+        const opt = document.createElement("option");
+        opt.value = v.name;
+        opt.textContent = v.name;
+        sel.appendChild(opt);
+      });
+      if (p.voice && voices.some(v => v.name === p.voice)) {
+        sel.value = p.voice;
+      } else if (voices[0]) {
+        sel.value = voices[0].name;
+        p.voice = voices[0].name;
+        saveStore();
+      }
+    }
+
+    function onVoiceChange() {
+      activeProfile().voice = document.getElementById("voiceSelect").value;
+      saveStore();
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window) || !text) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const v = voices.find(item => item.name === activeProfile().voice);
+      if (v) u.voice = v;
+      u.rate = 0.95;
+      window.speechSynthesis.speak(u);
+    }
+
+    function speakPrompt() {
+      const q = questions[qIndex];
+      if (!q) return;
+      speakText(q.spoken || q.prompt);
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function makeOptions(answer, minVal, maxVal) {
+      const set = new Set([answer]);
+      while (set.size < 4) {
+        const cand = randInt(Math.max(0, answer - 6), answer + 6);
+        if (cand >= minVal && cand <= maxVal) set.add(cand);
+        else set.add(randInt(minVal, maxVal));
+      }
+      return [...set].sort(() => Math.random() - 0.5);
+    }
+
+    function generateBasicQuestion() {
+      const kind = randInt(0, 2);
+      const icon = ICONS[randInt(0, ICONS.length - 1)];
+
+      if (kind === 0) {
+        const count = randInt(1, 10);
+        return {
+          prompt: `Tap each ${icon} to count how many there are!`,
+          spoken: `Count how many ${icon} there are.`,
+          tapCountItems: true,
+          count,
+          icon,
+          equation: "",
+          answer: count,
+          options: makeOptions(count, 1, 10),
+          hint: `There are ${count} ${icon}!`
+        };
+      }
+
+      if (kind === 1) {
+        const base = randInt(1, 8);
+        const addOne = Math.random() < 0.5;
+        const ans = addOne ? base + 1 : base - 1;
+        const safeBase = addOne ? base : Math.max(2, base);
+        const realAns = addOne ? safeBase + 1 : safeBase - 1;
+        return {
+          prompt: addOne ? `What is 1 more than ${safeBase}?` : `What is 1 less than ${safeBase}?`,
+          spoken: addOne ? `What is 1 more than ${safeBase}?` : `What is 1 less than ${safeBase}?`,
+          tapCountItems: false,
+          count: realAns,
+          icon,
+          equation: addOne ? `${safeBase} + 1 = ?` : `${safeBase} - 1 = ?`,
+          answer: realAns,
+          options: makeOptions(realAns, 0, 10),
+          hint: `${realAns} is the answer!`
+        };
+      }
+
+      const a = randInt(1, 5);
+      const b = randInt(1, 5);
+      const sum = a + b;
+      return {
+        prompt: `Put ${a} and ${b} together!`,
+        spoken: `What is ${a} plus ${b}?`,
+        tapCountItems: false,
+        count: sum,
+        icon,
+        equation: `${a} + ${b} = ?`,
+        answer: sum,
+        options: makeOptions(sum, 2, 10),
+        hint: `${a} + ${b} equals ${sum}.`
+      };
+    }
+
+    function generateAdvancedQuestion() {
+      const kind = randInt(0, 3);
+      if (kind === 0) {
+        const a = randInt(12, 58);
+        const b = randInt(11, 39);
+        const ans = a + b;
+        return {
+          prompt: "Add carefully:",
+          spoken: `What is ${a} plus ${b}?`,
+          equation: `${a} + ${b} = ?`,
+          answer: ans,
+          options: makeOptions(ans, 20, 100),
+          hint: `${a} + ${b} = ${ans}.`
+        };
+      }
+      if (kind === 1) {
+        const a = randInt(35, 95);
+        const b = randInt(10, a - 5);
+        const ans = a - b;
+        return {
+          prompt: "Subtract carefully:",
+          spoken: `What is ${a} minus ${b}?`,
+          equation: `${a} - ${b} = ?`,
+          answer: ans,
+          options: makeOptions(ans, 1, 90),
+          hint: `${a} - ${b} = ${ans}.`
+        };
+      }
+      if (kind === 2) {
+        const part = randInt(8, 25);
+        const missing = randInt(5, 20);
+        const total = part + missing;
+        return {
+          prompt: "Find the missing number:",
+          spoken: `${part} plus what number equals ${total}?`,
+          equation: `${part} + [ ? ] = ${total}`,
+          answer: missing,
+          options: makeOptions(missing, 1, 35),
+          hint: `${total} - ${part} = ${missing}.`
+        };
+      }
+      const groups = randInt(2, 5);
+      const perGroup = randInt(2, 6);
+      const ans = groups * perGroup;
+      const emoji = ICONS[randInt(0, ICONS.length - 1)];
+      return {
+        prompt: `${groups} teams each have ${perGroup} ${emoji}. How many in all?`,
+        spoken: `${groups} teams each have ${perGroup}. How many in all?`,
+        equation: `${groups} × ${perGroup} = ?`,
+        answer: ans,
+        options: makeOptions(ans, 4, 30),
+        hint: `${groups} groups of ${perGroup} make ${ans}.`
+      };
+    }
+
+    function showHome() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      document.getElementById("homeView").classList.remove("hidden");
+      document.getElementById("gameView").classList.add("hidden");
+      renderHeader();
+    }
+
+    function startRound(mode) {
+      currentMode = mode;
+      questions = Array.from({ length: ROUND_SIZE }, () =>
+        mode === "basic" ? generateBasicQuestion() : generateAdvancedQuestion()
+      );
+      qIndex = 0;
+      score = 0;
+      bumpStreak();
+
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("gameView").classList.remove("hidden");
+      document.getElementById("questionArea").classList.remove("hidden");
+      document.getElementById("summaryArea").classList.add("hidden");
+
+      const fill = document.getElementById("roundProgress");
+      fill.classList.toggle("adv-fill", mode === "adv");
+
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.className = `btn ${mode === "adv" ? "btn-adv" : "btn-basic"} hidden`;
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      locked = false;
+      const q = questions[qIndex];
+      document.getElementById("roundCounter").textContent = `Question ${qIndex + 1} of ${ROUND_SIZE}`;
+      document.getElementById("roundProgress").style.width = `${(qIndex / ROUND_SIZE) * 100}%`;
+      document.getElementById("promptText").textContent = q.prompt;
+      document.getElementById("equationDisplay").textContent = q.equation || "";
+
+      const stage = document.getElementById("visualStage");
+      stage.innerHTML = "";
+      if (q.tapCountItems) {
+        let tapped = 0;
+        for (let i = 0; i < q.count; i++) {
+          const el = document.createElement("span");
+          el.className = "count-item";
+          el.textContent = q.icon;
+          el.onclick = () => {
+            if (!el.classList.contains("counted")) {
+              el.classList.add("counted");
+              tapped++;
+              speakText(String(tapped));
+            }
+          };
+          stage.appendChild(el);
+        }
+      }
+
+      const grid = document.getElementById("choicesGrid");
+      grid.innerHTML = "";
+      q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = `choice-btn ${currentMode === "adv" ? "adv-choice" : ""}`;
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(opt, btn);
+        grid.appendChild(btn);
+      });
+
+      const fb = document.getElementById("feedbackBox");
+      fb.classList.add("hidden");
+      document.getElementById("nextBtn").classList.add("hidden");
+      document.getElementById("nextBtn").textContent = qIndex === ROUND_SIZE - 1 ? "See Stars 🏆" : "Next →";
+    }
+
+    function checkAnswer(chosen, btnEl) {
+      if (locked) return;
+      locked = true;
+      const q = questions[qIndex];
+      const allBtns = document.querySelectorAll(".choice-btn");
+      allBtns.forEach(b => {
+        b.disabled = true;
+        if (Number(b.textContent) === q.answer) b.classList.add("correct");
+      });
+
+      const fb = document.getElementById("feedbackBox");
+      fb.classList.remove("hidden");
+      if (chosen === q.answer) {
+        score++;
+        fb.className = "feedback ok";
+        fb.textContent = `Spot on! 🎉 ${q.hint}`;
+      } else {
+        btnEl.classList.add("wrong");
+        fb.className = "feedback nope";
+        fb.textContent = `Good try! ${q.hint}`;
+      }
+      document.getElementById("nextBtn").classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      qIndex++;
+      if (qIndex < ROUND_SIZE) {
+        renderQuestion();
+      } else {
+        finishRound();
+      }
+    }
+
+    function finishRound() {
+      document.getElementById("roundProgress").style.width = "100%";
+      document.getElementById("questionArea").classList.add("hidden");
+      document.getElementById("summaryArea").classList.remove("hidden");
+
+      const pct = score / ROUND_SIZE;
+      const earned = pct >= 0.85 ? 3 : pct >= 0.6 ? 2 : 1;
+      const p = activeProfile();
+      if (currentMode === "basic") p.basicStars = (p.basicStars || 0) + earned;
+      else p.advStars = (p.advStars || 0) + earned;
+      saveStore();
+
+      document.getElementById("summaryStars").textContent = "⭐".repeat(earned);
+      document.getElementById("summaryTitle").textContent = earned === 3 ? "Math Superstar!" : "Nice Work!";
+      document.getElementById("summaryScore").textContent = `${score} / ${ROUND_SIZE} Correct (+${earned} ⭐)`;
+    }
+
+    function openProfileModal() {
+      const list = document.getElementById("profileList");
+      list.innerHTML = "";
+      Object.values(store.profiles).forEach(prof => {
+        const row = document.createElement("div");
+        row.className = `profile-row ${prof.id === store.activeId ? "active" : ""}`;
+        row.onclick = () => {
+          store.activeId = prof.id;
+          saveStore();
+          populateVoices();
+          closeProfileModal();
+        };
+        row.innerHTML = `<span>${prof.avatar} <strong>${prof.name}</strong></span><span>⭐ ${(prof.basicStars || 0) + (prof.advStars || 0)}</span>`;
+        list.appendChild(row);
+      });
+      document.getElementById("profileModal").classList.remove("hidden");
+    }
+
+    function closeProfileModal() {
+      document.getElementById("profileModal").classList.add("hidden");
+    }
+
+    function addProfile() {
+      const inp = document.getElementById("newNameInput");
+      const name = inp.value.trim();
+      if (!name) return;
+      const id = "kid-" + Date.now();
+      const avatars = ["🦖", "🦄", "🚀", "🐼", "🐬", "🦋"];
+      store.profiles[id] = {
+        id,
+        name,
+        avatar: avatars[Object.keys(store.profiles).length % avatars.length],
+        basicStars: 0,
+        advStars: 0,
+        streak: 0,
+        lastDay: null,
+        voice: activeProfile().voice || ""
+      };
+      store.activeId = id;
+      inp.value = "";
+      saveStore();
+      closeProfileModal();
+    }
+
+    if ("speechSynthesis" in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+    renderHeader();
+  </script>
+</body>
+</html>
