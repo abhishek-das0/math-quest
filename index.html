@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Math Quest — Basic & Advanced</title>
+  <title>Math Quest — Starter, Intermediate & Advanced</title>
   <style>
     :root {
       --bg: #f6f9ff;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
-      --basic: #0284c7;
-      --basic-dark: #075985;
+      --starter: #0284c7;
+      --starter-dark: #075985;
+      --inter: #0d9488;
+      --inter-dark: #115e59;
       --adv: #7c3aed;
       --adv-dark: #5b21b6;
       --sprint: #ea580c;
@@ -90,7 +92,7 @@
     }
 
     main {
-      max-width: 940px;
+      max-width: 960px;
       margin: 28px auto;
       padding: 0 20px 64px;
     }
@@ -128,7 +130,8 @@
       transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
     }
     .skill-btn:hover { transform: translateY(-2px); }
-    .skill-btn.basic:hover { border-color: var(--basic); background: #f0f9ff; }
+    .skill-btn.starter:hover { border-color: var(--starter); background: #f0f9ff; }
+    .skill-btn.inter:hover { border-color: var(--inter); background: #f0fdfa; }
     .skill-btn.adv:hover { border-color: var(--adv); background: #f5f3ff; }
     .skill-title { font-weight: 800; font-size: 1rem; color: #0f172a; margin-bottom: 4px; }
     .skill-desc { font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
@@ -179,8 +182,10 @@
     }
     .btn-secondary { background: #f1f5f9; color: #334155; }
     .btn-secondary:hover { background: #e2e8f0; }
-    .btn-basic { background: var(--basic); color: #ffffff; }
-    .btn-basic:hover { background: var(--basic-dark); }
+    .btn-starter { background: var(--starter); color: #ffffff; }
+    .btn-starter:hover { background: var(--starter-dark); }
+    .btn-inter { background: var(--inter); color: #ffffff; }
+    .btn-inter:hover { background: var(--inter-dark); }
     .btn-adv { background: var(--adv); color: #ffffff; }
     .btn-adv:hover { background: var(--adv-dark); }
     .btn-sprint { background: var(--sprint); color: #ffffff; }
@@ -194,7 +199,8 @@
       overflow: hidden;
       margin-bottom: 22px;
     }
-    .progress-fill { height: 100%; background: var(--basic); transition: width 0.25s ease; }
+    .progress-fill { height: 100%; background: var(--starter); transition: width 0.25s ease; }
+    .progress-fill.inter-fill { background: var(--inter); }
     .progress-fill.adv-fill { background: var(--adv); }
     .progress-fill.sprint-fill { background: var(--sprint); }
 
@@ -278,7 +284,8 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .choice-btn:hover:not(:disabled) { border-color: var(--basic); background: #f0f9ff; }
+    .choice-btn.starter-choice:hover:not(:disabled) { border-color: var(--starter); background: #f0f9ff; }
+    .choice-btn.inter-choice:hover:not(:disabled) { border-color: var(--inter); background: #f0fdfa; }
     .choice-btn.adv-choice:hover:not(:disabled) { border-color: var(--adv); background: #f5f3ff; }
     .choice-btn.sprint-choice:hover:not(:disabled) { border-color: var(--sprint); background: #fff7ed; }
     .choice-btn.correct { background: var(--success-bg); border-color: var(--success); color: #14532d; }
@@ -354,79 +361,107 @@
         <p style="margin:0; color:var(--muted);">12-question skill workouts with hints & voice, or run a 60-second Lightning Sprint.</p>
       </div>
 
+      <!-- Section 1: Preschool -->
       <div class="section-block">
         <div class="section-head">
-          <h2>🐣 Basic Skills (Visual & Number Sense)</h2>
-          <span class="section-stars" id="basicStarsLabel">⭐ 0 Basic Stars</span>
+          <h2>🐣 Starter (Preschool)</h2>
+          <span class="section-stars" id="starterStarsLabel">⭐ 0 Starter Stars</span>
         </div>
         <div class="skill-grid">
-          <button class="skill-btn basic" onclick="startSkill('basic', 'count')">
+          <button class="skill-btn starter" onclick="startSkill('starter', 'count')">
             <div class="skill-title">Tap & Count (1–12)</div>
             <div class="skill-desc">Tap each picture to count out loud.</div>
             <div class="skill-prog" id="prog-count">0 right</div>
           </button>
-          <button class="skill-btn basic" onclick="startSkill('basic', 'neighbor')">
+          <button class="skill-btn starter" onclick="startSkill('starter', 'neighbor')">
             <div class="skill-title">1 More & 1 Less</div>
             <div class="skill-desc">Find the number right after or before.</div>
             <div class="skill-prog" id="prog-neighbor">0 right</div>
           </button>
-          <button class="skill-btn basic" onclick="startSkill('basic', 'compare')">
+          <button class="skill-btn starter" onclick="startSkill('starter', 'compare')">
             <div class="skill-title">Which Group Has More?</div>
-            <div class="skill-desc">Compare two groups and spot the bigger number.</div>
+            <div class="skill-desc">Compare two numbers and spot the bigger one.</div>
             <div class="skill-prog" id="prog-compare">0 right</div>
           </button>
-          <button class="skill-btn basic" onclick="startSkill('basic', 'mix-basic')">
-            <div class="skill-title">🎲 Basic Mixed Workout</div>
-            <div class="skill-desc">All basic counting & number skills together.</div>
-            <div class="skill-prog" id="prog-mix-basic">0 right</div>
+          <button class="skill-btn starter" onclick="startSkill('starter', 'mix-starter')">
+            <div class="skill-title">🎲 Starter Mixed Workout</div>
+            <div class="skill-desc">All preschool counting & number skills together.</div>
+            <div class="skill-prog" id="prog-mix-starter">0 right</div>
           </button>
         </div>
       </div>
 
+      <!-- Section 2: 2nd Grade US -->
       <div class="section-block">
         <div class="section-head">
-          <div>
-            <h2>🚀 Advanced Skills (Class 3 India & Problem Solving)</h2>
-          </div>
+          <h2>✏️ Intermediate (2nd Grade US)</h2>
           <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-            <span class="section-stars" id="advStarsLabel">⭐ 0 Advanced Stars</span>
-            <button class="btn btn-sprint" onclick="startSprint('adv', 'sprint-adv')">⚡ 60s Class 3 Sprint</button>
+            <span class="section-stars" id="interStarsLabel">⭐ 0 Intermediate Stars</span>
+            <button class="btn btn-sprint" onclick="startSprint('inter', 'sprint-inter')">⚡ 60s Sprint</button>
           </div>
         </div>
         <div class="skill-grid">
-          <button class="skill-btn adv" onclick="startSkill('adv', 'addsub')">
+          <button class="skill-btn inter" onclick="startSkill('inter', 'addsub')">
             <div class="skill-title">2-Digit Add & Subtract</div>
-            <div class="skill-desc">Sums and differences up to 99 with regrouping.</div>
+            <div class="skill-desc">Sums and differences within 100 with regrouping.</div>
             <div class="skill-prog" id="prog-addsub">0 right</div>
           </button>
-          <button class="skill-btn adv" onclick="startSkill('adv', 'missing')">
-            <div class="skill-title">Missing Number & Tens</div>
-            <div class="skill-desc">Solve __ + a = b and place-value clues.</div>
+          <button class="skill-btn inter" onclick="startSkill('inter', 'missing')">
+            <div class="skill-title">Missing Number & Place Value</div>
+            <div class="skill-desc">Solve __ + a = b and hundreds, tens & ones.</div>
             <div class="skill-prog" id="prog-missing">0 right</div>
           </button>
-          <button class="skill-btn adv" onclick="startSkill('adv', 'placevalue')">
-            <div class="skill-title">4-Digit Place Value</div>
-            <div class="skill-desc">Thousands, expanded form & place vs face value.</div>
-            <div class="skill-prog" id="prog-placevalue">0 right</div>
-          </button>
-          <button class="skill-btn adv" onclick="startSkill('adv', 'groups')">
-            <div class="skill-title">Tables (2–15) & Division</div>
-            <div class="skill-desc">Skip counting, multiplication up to 15 & division.</div>
+          <button class="skill-btn inter" onclick="startSkill('inter', 'groups')">
+            <div class="skill-title">Skip Count & Arrays</div>
+            <div class="skill-desc">Count by 2s, 5s, and 10s or find total items in rows.</div>
             <div class="skill-prog" id="prog-groups">0 right</div>
+          </button>
+          <button class="skill-btn inter" onclick="startSkill('inter', 'word')">
+            <div class="skill-title">2nd Grade Word Problems</div>
+            <div class="skill-desc">Everyday stories with addition, subtraction & coins.</div>
+            <div class="skill-prog" id="prog-word">0 right</div>
+          </button>
+          <button class="skill-btn inter" onclick="startSkill('inter', 'mix-inter')">
+            <div class="skill-title">🎲 Intermediate Mixed Workout</div>
+            <div class="skill-desc">Full 2nd grade US workout across all topics.</div>
+            <div class="skill-prog" id="prog-mix-inter">0 right</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Section 3: 3rd Grade US -->
+      <div class="section-block">
+        <div class="section-head">
+          <h2>🚀 Advanced (3rd Grade US)</h2>
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <span class="section-stars" id="advStarsLabel">⭐ 0 Advanced Stars</span>
+            <button class="btn btn-sprint" onclick="startSprint('adv', 'sprint-adv')">⚡ 60s Sprint</button>
+          </div>
+        </div>
+        <div class="skill-grid">
+          <button class="skill-btn adv" onclick="startSkill('adv', 'rounding')">
+            <div class="skill-title">Rounding to 10 & 100</div>
+            <div class="skill-desc">Round whole numbers to the nearest ten or hundred.</div>
+            <div class="skill-prog" id="prog-rounding">0 right</div>
+          </button>
+          <button class="skill-btn adv" onclick="startSkill('adv', 'multdiv')">
+            <div class="skill-title">Multiply & Divide (0–10)</div>
+            <div class="skill-desc">3rd grade multiplication & unknown-factor division.</div>
+            <div class="skill-prog" id="prog-multdiv">0 right</div>
           </button>
           <button class="skill-btn adv" onclick="startSkill('adv', 'fractions')">
             <div class="skill-title">Visual Fractions</div>
-            <div class="skill-desc">Identify shaded parts and equal fractions.</div>
+            <div class="skill-desc">Identify unit & non-unit fractions of a whole bar.</div>
             <div class="skill-prog" id="prog-fractions">0 right</div>
           </button>
-          <button class="skill-btn adv" onclick="startSkill('adv', 'word')">
-            <div class="skill-title">Word Problems (₹ & Units)</div>
-            <div class="skill-desc">Everyday stories, ₹ change & kg/g conversions.</div>
-            <div class="skill-prog" id="prog-word">0 right</div>
+          <button class="skill-btn adv" onclick="startSkill('adv', 'measure')">
+            <div class="skill-title">Area, Perimeter & Time</div>
+            <div class="skill-desc">Rectangles in feet & elapsed minutes on a clock.</div>
+            <div class="skill-prog" id="prog-measure">0 right</div>
           </button>
           <button class="skill-btn adv" onclick="startSkill('adv', 'mix-adv')">
             <div class="skill-title">🎲 Advanced Mixed Workout</div>
-            <div class="skill-desc">Full Class 3 challenge across all topics.</div>
+            <div class="skill-desc">Full 3rd grade US challenge across all topics.</div>
             <div class="skill-prog" id="prog-mix-adv">0 right</div>
           </button>
         </div>
@@ -467,7 +502,7 @@
           <div class="feedback hidden" id="feedbackBox"></div>
 
           <div style="margin-top:18px; text-align:right;">
-            <button class="btn btn-basic hidden" id="nextBtn" onclick="nextQuestion()">Next →</button>
+            <button class="btn btn-starter hidden" id="nextBtn" onclick="nextQuestion()">Next →</button>
           </div>
         </div>
 
@@ -499,11 +534,15 @@
   </div>
 
   <script>
-    const STORE_KEY = "math_quest_store_v2";
+    const STORE_KEY = "math_quest_store_v3";
     const ROUND_SIZE = 12;
     const SPRINT_SECONDS = 60;
     const ICONS = ["🦖", "🦄", "🚀", "🍓", "🐢", "⭐", "🧁", "🦋"];
-    const ALL_SKILLS = ["count", "neighbor", "compare", "mix-basic", "addsub", "missing", "placevalue", "groups", "fractions", "word", "mix-adv"];
+    const ALL_SKILLS = [
+      "count", "neighbor", "compare", "mix-starter",
+      "addsub", "missing", "groups", "word", "mix-inter",
+      "rounding", "multdiv", "fractions", "measure", "mix-adv"
+    ];
 
     function todayStr() {
       const d = new Date();
@@ -524,14 +563,26 @@
       return {
         activeId: "kid-1",
         profiles: {
-          "kid-1": { id: "kid-1", name: "Explorer 1", avatar: "🦖", basicStars: 0, advStars: 0, bestSprint: 0, streak: 0, lastDay: null, voice: "", skillRight: {} }
+          "kid-1": {
+            id: "kid-1",
+            name: "Explorer 1",
+            avatar: "🦖",
+            starterStars: 0,
+            interStars: 0,
+            advStars: 0,
+            bestSprint: 0,
+            streak: 0,
+            lastDay: null,
+            voice: "",
+            skillRight: {}
+          }
         }
       };
     }
 
     let store = loadStore();
     let voices = [];
-    let currentMode = "basic";
+    let currentMode = "starter";
     let currentSkill = "count";
     let isSprint = false;
     let questions = [];
@@ -573,13 +624,14 @@
 
     function renderHomeStats() {
       const p = activeProfile();
-      const totalStars = (p.basicStars || 0) + (p.advStars || 0);
+      const totalStars = (p.starterStars || 0) + (p.interStars || 0) + (p.advStars || 0);
       document.getElementById("profilePill").textContent = `${p.avatar} ${p.name} ▾`;
       document.getElementById("greetingTitle").textContent = `Hi ${p.name}! Pick a Math Skill`;
       document.getElementById("bestSprintPill").textContent = `⚡ Best: ${p.bestSprint || 0}`;
       document.getElementById("streakPill").textContent = `🔥 ${p.streak || 0}-Day Streak`;
       document.getElementById("starsPill").textContent = `⭐ ${totalStars} Stars`;
-      document.getElementById("basicStarsLabel").textContent = `⭐ ${p.basicStars || 0} Basic Stars`;
+      document.getElementById("starterStarsLabel").textContent = `⭐ ${p.starterStars || 0} Starter Stars`;
+      document.getElementById("interStarsLabel").textContent = `⭐ ${p.interStars || 0} Intermediate Stars`;
       document.getElementById("advStarsLabel").textContent = `⭐ ${p.advStars || 0} Advanced Stars`;
 
       ALL_SKILLS.forEach(sk => {
@@ -657,12 +709,13 @@
     }
 
     function buildQuestionForSkill(skill) {
-      if (skill === "mix-basic") return buildQuestionForSkill(pickOne(["count", "neighbor", "compare"]));
-      if (skill === "mix-adv") return buildQuestionForSkill(pickOne(["addsub", "missing", "placevalue", "groups", "fractions", "word"]));
-      if (skill === "sprint-adv") return buildQuestionForSkill(pickOne(["placevalue", "groups", "fractions", "word"]));
+      if (skill === "mix-starter") return buildQuestionForSkill(pickOne(["count", "neighbor", "compare"]));
+      if (skill === "mix-inter" || skill === "sprint-inter") return buildQuestionForSkill(pickOne(["addsub", "missing", "groups", "word"]));
+      if (skill === "mix-adv" || skill === "sprint-adv") return buildQuestionForSkill(pickOne(["rounding", "multdiv", "fractions", "measure"]));
 
       const icon = pickOne(ICONS);
 
+      // --- Section 1: Starter (Preschool) ---
       if (skill === "count") {
         const n = randInt(1, 12);
         return {
@@ -711,6 +764,7 @@
         };
       }
 
+      // --- Section 2: Intermediate (2nd Grade US) ---
       if (skill === "addsub") {
         const isAdd = Math.random() < 0.55;
         if (isAdd) {
@@ -744,17 +798,18 @@
       if (skill === "missing") {
         const isPlace = Math.random() < 0.35;
         if (isPlace) {
+          const hundreds = randInt(1, 5);
           const tens = randInt(2, 9);
           const ones = randInt(1, 9);
-          const ans = tens * 10 + ones;
+          const ans = hundreds * 100 + tens * 10 + ones;
           return {
-            prompt: "Build the number from tens and ones:",
-            spoken: `What number is ${tens} tens and ${ones} ones?`,
-            equation: `${tens} tens + ${ones} ones = ?`,
-            hint: `${tens} tens equals ${tens * 10}.`,
+            prompt: "Build the number from hundreds, tens, and ones:",
+            spoken: `What number is ${hundreds} hundreds, ${tens} tens, and ${ones} ones?`,
+            equation: `${hundreds * 100} + ${tens * 10} + ${ones} = ?`,
+            hint: `${hundreds} hundreds = ${hundreds * 100}, ${tens} tens = ${tens * 10}.`,
             answer: ans,
-            options: makeOptions(ans, 20, 99),
-            explain: `${tens} tens (${tens * 10}) + ${ones} ones = ${ans}.`
+            options: makeOptions(ans, 120, 599),
+            explain: `${hundreds * 100} + ${tens * 10} + ${ones} = ${ans}.`
           };
         }
         const part = randInt(10, 45);
@@ -771,167 +826,175 @@
         };
       }
 
-      // Class 3: 4-Digit Place Value, Expanded Form & Place vs Face Value
-      if (skill === "placevalue") {
-        const th = randInt(1, 9);
-        const h = randInt(1, 9);
-        const t = randInt(1, 9);
-        const o = randInt(1, 9);
-        const num = th * 1000 + h * 100 + t * 10 + o;
-        const kind = randInt(1, 3);
-
-        if (kind === 1) {
-          const ans = th * 1000;
-          return {
-            prompt: `What is the place value of ${th} in ${num.toLocaleString()}?`,
-            spoken: `What is the place value of ${th} in ${num}?`,
-            equation: `${num.toLocaleString()} → ${th} in Thousands`,
-            hint: `The first digit ${th} is in the thousands place (${th} × 1,000).`,
-            answer: ans,
-            options: [th, th * 10, th * 100, th * 1000].sort(() => Math.random() - 0.5),
-            explain: `${th} is in the thousands place, so its place value is ${ans.toLocaleString()}.`
-          };
-        }
-        if (kind === 2) {
-          const ans = `${th * 1000} + ${h * 100} + ${t * 10} + ${o}`;
-          return {
-            prompt: `Pick the expanded form of ${num.toLocaleString()}:`,
-            spoken: `What is the expanded form of ${num}?`,
-            equation: `${num.toLocaleString()} = ?`,
-            hint: `Write thousands + hundreds + tens + ones.`,
-            answer: ans,
-            options: [
-              ans,
-              `${th * 100} + ${h * 10} + ${t} + ${o}`,
-              `${th * 1000} + ${t * 100} + ${h * 10} + ${o}`,
-              `${th * 1000} + ${h * 100} + ${o * 10} + ${t}`
-            ].sort(() => Math.random() - 0.5),
-            explain: `${num.toLocaleString()} expands to ${ans}.`
-          };
-        }
-        const ans = h * 100 - h;
-        return {
-          prompt: `Difference between place value and face value of ${h} in ${num.toLocaleString()}:`,
-          spoken: `What is the difference between the place value and face value of ${h} in ${num}?`,
-          equation: `Place(${h}) − Face(${h}) = ?`,
-          hint: `Place value of ${h} is ${h * 100}; face value is ${h}.`,
-          answer: ans,
-          options: [ans, h * 100, h * 100 + h, h * 90].sort(() => Math.random() - 0.5),
-          explain: `${h * 100} - ${h} = ${ans}.`
-        };
-      }
-
-      // Class 3: Tables up to 15 & Division
       if (skill === "groups") {
-        const modeRoll = randInt(1, 3);
-        if (modeRoll === 1) {
+        const isSkip = Math.random() < 0.5;
+        if (isSkip) {
           const step = pickOne([2, 5, 10]);
-          const times = randInt(3, 8);
+          const times = randInt(3, 6);
           const ans = step * times;
           return {
-            prompt: `Skip count by ${step}s (${times} steps):`,
+            prompt: `Skip count by ${step}s (${times} jumps):`,
             spoken: `What do you get when you count by ${step}s ${times} times?`,
             equation: `${step} × ${times} = ?`,
             hint: `Count by ${step}: ${step}, ${step * 2}, ${step * 3}...`,
             answer: ans,
-            options: makeOptions(ans, step, 80),
+            options: makeOptions(ans, step, 60),
             explain: `${times} jumps of ${step} equals ${ans}.`
           };
         }
-        if (modeRoll === 2) {
-          const a = randInt(6, 15);
+        const rows = randInt(2, 5);
+        const cols = randInt(2, 5);
+        const ans = rows * cols;
+        return {
+          prompt: `${rows} rows of ${cols} ${icon}. How many in all?`,
+          spoken: `${rows} rows of ${cols}. How many in all?`,
+          equation: `${rows} × ${cols} = ?`,
+          hint: `Add ${cols} together ${rows} times.`,
+          answer: ans,
+          options: makeOptions(ans, 4, 25),
+          explain: `${rows} rows of ${cols} equals ${ans}.`
+        };
+      }
+
+      if (skill === "word") {
+        const name = pickOne(["Maya", "Leo", "Sam", "Chloe"]);
+        const item = pickOne(["stickers", "marbles", "books", "pencils"]);
+        const start = randInt(15, 45);
+        const addAmt = randInt(7, 18);
+        const ans = start + addAmt;
+        return {
+          prompt: `${name} has ${start} ${item} and gets ${addAmt} more. How many now?`,
+          spoken: `${name} has ${start} ${item} and gets ${addAmt} more. How many now?`,
+          equation: `${start} + ${addAmt} = ?`,
+          hint: `"Gets more" means you add ${start} and ${addAmt}.`,
+          answer: ans,
+          options: makeOptions(ans, 20, 75),
+          explain: `${start} + ${addAmt} = ${ans} ${item}.`
+        };
+      }
+
+      // --- Section 3: Advanced (3rd Grade US) ---
+      if (skill === "rounding") {
+        const toHundred = Math.random() < 0.5;
+        if (!toHundred) {
+          const n = randInt(12, 98);
+          const ans = Math.round(n / 10) * 10;
+          return {
+            prompt: `Round ${n} to the nearest 10:`,
+            spoken: `Round ${n} to the nearest ten.`,
+            equation: `Round ${n} → nearest 10`,
+            hint: `Look at the ones digit (${n % 10}): 5 or more rounds up.`,
+            answer: ans,
+            options: [ans - 10, ans, ans + 10, ans + 20].filter(v => v >= 0).slice(0, 4).sort(() => Math.random() - 0.5),
+            explain: `${n} rounds to ${ans} on a tens number line.`
+          };
+        }
+        const n = randInt(115, 885);
+        const ans = Math.round(n / 100) * 100;
+        return {
+          prompt: `Round ${n} to the nearest 100:`,
+          spoken: `Round ${n} to the nearest hundred.`,
+          equation: `Round ${n} → nearest 100`,
+          hint: `Look at the tens digit (${Math.floor((n % 100) / 10)}): 50 or more rounds up.`,
+          answer: ans,
+          options: [ans - 100, ans, ans + 100, ans + 200].filter(v => v >= 0).slice(0, 4).sort(() => Math.random() - 0.5),
+          explain: `${n} is closer to ${ans} than to ${n < ans ? ans - 100 : ans + 100}.`
+        };
+      }
+
+      if (skill === "multdiv") {
+        const isDiv = Math.random() < 0.45;
+        if (!isDiv) {
+          const a = randInt(2, 10);
           const b = randInt(2, 10);
           const ans = a * b;
           return {
-            prompt: "Multiply carefully:",
+            prompt: "3rd Grade Multiplication Fact:",
             spoken: `What is ${a} times ${b}?`,
             equation: `${a} × ${b} = ?`,
-            hint: `Think of ${b} groups of ${a}.`,
+            hint: `Think of ${a} equal groups of ${b}.`,
             answer: ans,
-            options: makeOptions(ans, 10, 150),
+            options: makeOptions(ans, 4, 100),
             explain: `${a} × ${b} = ${ans}.`
           };
         }
-        const divisor = randInt(3, 12);
-        const quotient = randInt(3, 12);
+        const divisor = randInt(2, 10);
+        const quotient = randInt(2, 10);
         const dividend = divisor * quotient;
         return {
-          prompt: "Divide into equal groups:",
+          prompt: "3rd Grade Division Fact:",
           spoken: `What is ${dividend} divided by ${divisor}?`,
           equation: `${dividend} ÷ ${divisor} = ?`,
-          hint: `Which number times ${divisor} gives ${dividend}?`,
+          hint: `Ask yourself: ${divisor} × ? = ${dividend}.`,
           answer: quotient,
-          options: makeOptions(quotient, 1, 15),
+          options: makeOptions(quotient, 1, 12),
           explain: `${dividend} ÷ ${divisor} = ${quotient} because ${divisor} × ${quotient} = ${dividend}.`
         };
       }
 
-      // Class 3: Visual Fractions
       if (skill === "fractions") {
-        const denom = pickOne([3, 4, 5, 6, 8]);
+        const denom = pickOne([2, 3, 4, 6, 8]);
         const numer = randInt(1, denom - 1);
         const ans = `${numer}/${denom}`;
         const set = new Set([ans]);
         while (set.size < 4) {
           const wn = randInt(1, denom);
-          const wd = pickOne([3, 4, 5, 6, 8]);
+          const wd = pickOne([2, 3, 4, 6, 8]);
           if (`${wn}/${wd}` !== ans) set.add(`${wn}/${wd}`);
         }
         return {
-          prompt: "What fraction of the bar is shaded?",
-          spoken: "What fraction of the bar is shaded?",
+          prompt: "What fraction of the whole bar is shaded?",
+          spoken: "What fraction of the whole bar is shaded?",
           fractionBar: { denom, numer },
-          equation: `? of ${denom} equal parts`,
-          hint: `Count the shaded parts on top and total equal parts on the bottom.`,
+          equation: `${numer} shaded out of ${denom} equal parts`,
+          hint: `Top number = shaded parts (${numer}), bottom number = total equal parts (${denom}).`,
           answer: ans,
           options: [...set].sort(() => Math.random() - 0.5),
-          explain: `${numer} out of ${denom} equal parts are shaded, so the fraction is ${ans}.`
+          explain: `${numer} of ${denom} equal parts are shaded, so the fraction is ${ans}.`
         };
       }
 
-      // Word problems (including Indian ₹ and kg -> g)
-      const wType = randInt(1, 3);
-      if (wType === 1) {
-        const notes = randInt(2, 5) * 100;
-        const cost = randInt(110, notes - 20);
-        const ans = `₹${notes - cost}`;
+      // 3rd Grade Area, Perimeter & Elapsed Time
+      const mType = randInt(1, 3);
+      if (mType === 1) {
+        const w = randInt(3, 9);
+        const h = randInt(2, 8);
+        const ans = `${w * h} sq ft`;
         return {
-          prompt: `Aarav pays ₹${notes} for an item costing ₹${cost}. How much change does he get?`,
-          spoken: `Aarav pays ${notes} rupees for an item costing ${cost} rupees. How much change does he get?`,
-          equation: `₹${notes} − ₹${cost} = ?`,
-          hint: `Subtract the cost (₹${cost}) from the money paid (₹${notes}).`,
+          prompt: `Find the area of a rectangle that is ${w} ft wide and ${h} ft long:`,
+          spoken: `What is the area of a rectangle that is ${w} feet wide and ${h} feet long?`,
+          equation: `Area = ${w} ft × ${h} ft = ?`,
+          hint: `Area of a rectangle = length × width (${w} × ${h}).`,
           answer: ans,
-          options: [ans, `₹${notes - cost + 10}`, `₹${notes - cost - 10}`, `₹${notes + cost}`].sort(() => Math.random() - 0.5),
-          explain: `₹${notes} - ₹${cost} = ${ans}.`
+          options: [ans, `${(w + h) * 2} sq ft`, `${w + h} sq ft`, `${w * h + w} sq ft`].sort(() => Math.random() - 0.5),
+          explain: `${w} × ${h} = ${w * h} square feet.`
         };
       }
-      if (wType === 2) {
-        const kg = randInt(2, 5);
-        const grams = pickOne([250, 500, 750]);
-        const ans = `${kg * 1000 + grams} g`;
+      if (mType === 2) {
+        const w = randInt(3, 10);
+        const h = randInt(2, 8);
+        const ans = `${(w + h) * 2} ft`;
         return {
-          prompt: `A sack weighs ${kg} kg ${grams} g. What is its total weight in grams? (1 kg = 1,000 g)`,
-          spoken: `A sack weighs ${kg} kilograms and ${grams} grams. What is its weight in grams?`,
-          equation: `${kg} kg + ${grams} g = ? g`,
-          hint: `${kg} kg = ${kg * 1000} g. Add ${grams} g.`,
+          prompt: `Find the perimeter of a rectangle with sides ${w} ft and ${h} ft:`,
+          spoken: `What is the perimeter of a rectangle with sides ${w} feet and ${h} feet?`,
+          equation: `Perimeter = ${w} + ${h} + ${w} + ${h} = ?`,
+          hint: `Add all four sides: (${w} + ${h}) × 2.`,
           answer: ans,
-          options: [ans, `${kg * 100 + grams} g`, `${kg * 1000 + grams / 10} g`, `${(kg + 1) * 1000} g`].sort(() => Math.random() - 0.5),
-          explain: `${kg} kg = ${kg * 1000} g, plus ${grams} g equals ${ans}.`
+          options: [ans, `${w * h} ft`, `${w + h} ft`, `${(w + h) * 2 + 2} ft`].sort(() => Math.random() - 0.5),
+          explain: `(${w} + ${h}) × 2 = ${(w + h) * 2} ft around the outside.`
         };
       }
-      const name = pickOne(["Maya", "Leo", "Aarav", "Kira"]);
-      const item = pickOne(["stickers", "marbles", "books", "pencils"]);
-      const start = randInt(15, 45);
-      const addAmt = randInt(7, 18);
-      const ans = start + addAmt;
+      const startMin = pickOne([10, 15, 20, 25]);
+      const addMin = pickOne([10, 15, 20]);
+      const ans = `${startMin + addMin} min`;
       return {
-        prompt: `${name} has ${start} ${item} and gets ${addAmt} more. How many now?`,
-        spoken: `${name} has ${start} ${item} and gets ${addAmt} more. How many now?`,
-        equation: `${start} + ${addAmt} = ?`,
-        hint: `"Gets more" means you add ${start} and ${addAmt}.`,
+        prompt: `Practice starts at 4:${startMin} and lasts ${addMin} minutes. What minute does it end?`,
+        spoken: `Practice starts at 4 ${startMin} and lasts ${addMin} minutes. What minute does it end?`,
+        equation: `4:${startMin} + ${addMin} min → 4:__`,
+        hint: `Add ${addMin} minutes to ${startMin}: ${startMin} + ${addMin} = ${startMin + addMin}.`,
         answer: ans,
-        options: makeOptions(ans, 20, 75),
-        explain: `${start} + ${addAmt} = ${ans} ${item}.`
+        options: [ans, `${startMin + addMin + 5} min`, `${startMin + addMin - 5} min`, `${startMin + 10} min`].sort(() => Math.random() - 0.5),
+        explain: `${startMin} + ${addMin} = ${startMin + addMin} minutes past 4.`
       };
     }
 
@@ -942,6 +1005,14 @@
       document.getElementById("homeView").classList.remove("hidden");
       document.getElementById("gameView").classList.add("hidden");
       renderHomeStats();
+    }
+
+    function applyNextBtnTheme(mode) {
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.className = "btn hidden";
+      if (mode === "inter") nextBtn.classList.add("btn-inter");
+      else if (mode === "adv") nextBtn.classList.add("btn-adv");
+      else nextBtn.classList.add("btn-starter");
     }
 
     function startSkill(mode, skill) {
@@ -963,20 +1034,19 @@
       document.getElementById("sprintToggleBtn").textContent = "⚡ 60s Sprint";
 
       const fill = document.getElementById("roundProgress");
-      fill.classList.remove("sprint-fill");
-      fill.classList.toggle("adv-fill", mode === "adv");
+      fill.classList.remove("sprint-fill", "inter-fill", "adv-fill");
+      if (mode === "inter") fill.classList.add("inter-fill");
+      else if (mode === "adv") fill.classList.add("adv-fill");
 
-      const nextBtn = document.getElementById("nextBtn");
-      nextBtn.className = `btn ${mode === "adv" ? "btn-adv" : "btn-basic"} hidden`;
-
+      applyNextBtnTheme(mode);
       renderQuestion();
     }
 
     function startSprint(mode, skill) {
       clearSprintTimers();
       isSprint = true;
-      currentMode = mode || "adv";
-      currentSkill = skill || "sprint-adv";
+      currentMode = mode || "inter";
+      currentSkill = skill || (currentMode === "adv" ? "sprint-adv" : "sprint-inter");
       score = 0;
       sprintScore = 0;
       timeLeft = SPRINT_SECONDS;
@@ -992,7 +1062,7 @@
       document.getElementById("nextBtn").classList.add("hidden");
 
       const fill = document.getElementById("roundProgress");
-      fill.classList.remove("adv-fill");
+      fill.classList.remove("inter-fill", "adv-fill");
       fill.classList.add("sprint-fill");
       fill.style.width = "100%";
 
@@ -1010,10 +1080,18 @@
 
     function toggleSprintFromWorkout() {
       if (isSprint) {
-        const fallbackSkill = currentSkill === "sprint-adv" ? "mix-adv" : currentSkill;
+        const fallbackSkill =
+          currentSkill === "sprint-adv" ? "mix-adv" :
+          currentSkill === "sprint-inter" ? "mix-inter" :
+          currentSkill;
         startSkill(currentMode, fallbackSkill);
       } else {
-        startSprint(currentMode, currentMode === "adv" ? currentSkill : "sprint-adv");
+        const targetMode = currentMode === "starter" ? "inter" : currentMode;
+        const targetSkill =
+          currentMode === "adv" ? currentSkill :
+          currentMode === "inter" ? currentSkill :
+          "sprint-inter";
+        startSprint(targetMode, targetSkill);
       }
     }
 
@@ -1023,7 +1101,8 @@
       timerEl.classList.toggle("urgent", timeLeft <= 10);
       document.getElementById("sprintScore").textContent = sprintScore;
       document.getElementById("sprintRight").textContent = score;
-      document.getElementById("roundCounter").textContent = "⚡ 60-Second Lightning Sprint";
+      const tierLabel = currentMode === "adv" ? "3rd Grade" : "2nd Grade";
+      document.getElementById("roundCounter").textContent = `⚡ 60s Sprint (${tierLabel})`;
       document.getElementById("roundProgress").style.width = `${Math.max(0, (timeLeft / SPRINT_SECONDS) * 100)}%`;
     }
 
@@ -1077,7 +1156,9 @@
 
       const grid = document.getElementById("choicesGrid");
       grid.innerHTML = "";
-      const choiceClass = isSprint ? "sprint-choice" : (currentMode === "adv" ? "adv-choice" : "");
+      const choiceClass = isSprint
+        ? "sprint-choice"
+        : (currentMode === "adv" ? "adv-choice" : (currentMode === "inter" ? "inter-choice" : "starter-choice"));
       q.options.forEach(opt => {
         const btn = document.createElement("button");
         btn.className = `choice-btn ${choiceClass}`;
@@ -1159,6 +1240,14 @@
       else startSkill(currentMode, currentSkill);
     }
 
+    function awardStarsToMode(mode, earned) {
+      const p = activeProfile();
+      if (mode === "starter") p.starterStars = (p.starterStars || 0) + earned;
+      else if (mode === "inter") p.interStars = (p.interStars || 0) + earned;
+      else p.advStars = (p.advStars || 0) + earned;
+      saveStore();
+    }
+
     function finishRound() {
       document.getElementById("roundProgress").style.width = "100%";
       document.getElementById("questionArea").classList.add("hidden");
@@ -1166,10 +1255,7 @@
 
       const pct = score / ROUND_SIZE;
       const earned = pct >= 0.85 ? 3 : pct >= 0.6 ? 2 : 1;
-      const p = activeProfile();
-      if (currentMode === "basic") p.basicStars = (p.basicStars || 0) + earned;
-      else p.advStars = (p.advStars || 0) + earned;
-      saveStore();
+      awardStarsToMode(currentMode, earned);
 
       document.getElementById("summaryStars").textContent = "⭐".repeat(earned);
       document.getElementById("summaryTitle").textContent = earned === 3 ? "Math Superstar!" : "Great Workout!";
@@ -1187,9 +1273,7 @@
       const newBest = sprintScore > (p.bestSprint || 0);
       if (newBest) p.bestSprint = sprintScore;
       const earned = sprintScore > 0 ? Math.max(1, Math.floor(sprintScore / 25)) : 0;
-      if (currentMode === "basic") p.basicStars = (p.basicStars || 0) + earned;
-      else p.advStars = (p.advStars || 0) + earned;
-      saveStore();
+      awardStarsToMode(currentMode, earned);
 
       document.getElementById("summaryStars").textContent = earned ? "⚡".repeat(Math.min(3, earned)) : "⏱️";
       document.getElementById("summaryTitle").textContent = newBest ? "New Sprint Record!" : "Lightning Sprint Complete!";
@@ -1202,6 +1286,7 @@
       const list = document.getElementById("profileList");
       list.innerHTML = "";
       Object.values(store.profiles).forEach(prof => {
+        const total = (prof.starterStars || 0) + (prof.interStars || 0) + (prof.advStars || 0);
         const row = document.createElement("div");
         row.className = `profile-row ${prof.id === store.activeId ? "active" : ""}`;
         row.onclick = () => {
@@ -1210,7 +1295,7 @@
           populateVoices();
           closeProfileModal();
         };
-        row.innerHTML = `<span>${prof.avatar} <strong>${prof.name}</strong></span><span>⭐ ${(prof.basicStars || 0) + (prof.advStars || 0)} • ⚡ ${prof.bestSprint || 0}</span>`;
+        row.innerHTML = `<span>${prof.avatar} <strong>${prof.name}</strong></span><span>⭐ ${total} • ⚡ ${prof.bestSprint || 0}</span>`;
         list.appendChild(row);
       });
       document.getElementById("profileModal").classList.remove("hidden");
@@ -1230,7 +1315,8 @@
         id,
         name,
         avatar: avatars[Object.keys(store.profiles).length % avatars.length],
-        basicStars: 0,
+        starterStars: 0,
+        interStars: 0,
         advStars: 0,
         bestSprint: 0,
         streak: 0,
